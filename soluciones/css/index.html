@@ -1,2 +1,97 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solución CSS · SENDERANDO</title><link rel="icon" href="../../imagenes/favicon.png" type="image/png"><link rel="stylesheet" href="estilos.css"></head><body><header><h1>SENDERANDO</h1><p>Descubre nuevos rincones, paso a paso.</p></header><nav><a href="#rutas">Rutas</a><a href="#horario">Horario</a><a href="consejos.html">Consejos</a><a href="../formulario/inscripcion.html">Inscripción</a></nav><main><section class="hero"><h2>Solución de autoevaluación</h2><p>Una forma posible de convertir la estructura HTML en una página responsive.</p></section><section id="rutas"><h2>Rutas</h2><div class="tarjetas"><article><img src="../../imagenes/paseo.jpg" alt="Pasarela de madera en un bosque"><h3>Ruta del bosque</h3><p>6 km · dificultad baja</p></article><article><img src="../../imagenes/consejos.png" alt="Material para una salida de senderismo"><h3>Ruta del mirador</h3><p>8 km · dificultad media</p></article></div></section><section id="horario"><h2>Horario</h2><table><tr><th>Hora</th><th>Actividad</th></tr><tr><td>09:00</td><td>Bienvenida</td></tr><tr><td>09:30</td><td>Caminata</td></tr></table></section></main><footer>SENDERANDO · Solución de autoevaluación</footer></body></html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solución CSS · SENDERANDO</title>
+    <link rel="icon" href="../../imagenes/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SENDERANDO</h1>
+      <p>Una posible solución para comparar tu trabajo.</p>
+    </header>
+    <nav aria-label="Navegación de la solución">
+      <a href="../../index.html">Centro de prácticas</a
+      ><a href="../../instrucciones/css.html">Actividad CSS</a
+      ><a href="#resultado">Vista previa</a
+      ><a href="#codigo-html">Código HTML</a
+      ><a href="#codigo-css">Código CSS</a>
+    </nav>
+    <main>
+      <section class="hero">
+        <h2>Solución de autoevaluación</h2>
+        <p>
+          Este resultado es una alternativa posible. Observa el código,
+          compáralo con el tuyo y elige las mejoras que te ayuden a comprender
+          CSS.
+        </p>
+      </section>
+      <section id="resultado">
+        <h2>Vista previa del resultado</h2>
+        <div class="tarjetas">
+          <article>
+            <img
+              src="../../imagenes/paseo.jpg"
+              alt="Pasarela de madera en un bosque"
+            />
+            <h3>Ruta del bosque</h3>
+            <p>6 km · dificultad baja</p>
+          </article>
+          <article>
+            <img
+              src="../../imagenes/consejos.png"
+              alt="Material para una salida de senderismo"
+            />
+            <h3>Ruta del mirador</h3>
+            <p>8 km · dificultad media</p>
+          </article>
+        </div>
+        <h3>Horario</h3>
+        <table>
+          <tr>
+            <th>Hora</th>
+            <th>Actividad</th>
+          </tr>
+          <tr>
+            <td>09:00</td>
+            <td>Bienvenida</td>
+          </tr>
+          <tr>
+            <td>09:30</td>
+            <td>Caminata</td>
+          </tr>
+        </table>
+      </section>
+      <section id="codigo-html">
+        <h2>Código HTML</h2>
+        <p>
+          La estructura usa elementos semánticos y clases solo donde CSS
+          necesita identificar un componente.
+        </p>
+        <pre><code>&lt;header&gt;&#10;  &lt;h1&gt;SENDERANDO&lt;/h1&gt;&#10;  &lt;p&gt;Descubre nuevos rincones, paso a paso.&lt;/p&gt;&#10;&lt;/header&gt;&#10;&#10;&lt;section id="rutas"&gt;&#10;  &lt;h2&gt;Rutas&lt;/h2&gt;&#10;  &lt;div class="tarjetas"&gt;&#10;    &lt;article&gt;&#10;      &lt;img src="imagenes/paseo.jpg" alt="Pasarela de madera en un bosque"&gt;&#10;      &lt;h3&gt;Ruta del bosque&lt;/h3&gt;&#10;      &lt;p&gt;6 km · dificultad baja&lt;/p&gt;&#10;    &lt;/article&gt;&#10;  &lt;/div&gt;&#10;&lt;/section&gt;</code></pre>
+      </section>
+      <section id="codigo-css">
+        <h2>Código CSS</h2>
+        <p>
+          Estas reglas crean tarjetas en cuadrícula y las adaptan a una sola
+          columna en pantallas pequeñas.
+        </p>
+        <pre><code>* { box-sizing: border-box; }&#10;&#10;.tarjetas {&#10;  display: grid;&#10;  grid-template-columns: repeat(2, minmax(0, 1fr));&#10;  gap: 1.5rem;&#10;}&#10;&#10;.tarjetas article {&#10;  background: #fff;&#10;  border-radius: .5rem;&#10;  box-shadow: 0 2px 10px #0002;&#10;  overflow: hidden;&#10;}&#10;&#10;.tarjetas img {&#10;  width: 100%;&#10;  height: 210px;&#10;  object-fit: cover;&#10;}&#10;&#10;@media (max-width: 600px) {&#10;  .tarjetas { grid-template-columns: 1fr; }&#10;}</code></pre>
+        <p>
+          <a
+            class="enlace-local"
+            href="estilos.css"
+            target="_blank"
+            rel="noopener"
+            >Abrir la hoja CSS completa</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../../index.html">← Volver al laboratorio de prácticas</a>
+    </footer>
+  </body>
+</html>

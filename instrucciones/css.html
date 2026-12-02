@@ -1,14 +1,490 @@
+
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Actividad 2 · CSS | SENDERANDO</title><link rel="icon" href="../imagenes/favicon.png" type="image/png"><link rel="stylesheet" href="../estilos.css"></head>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Actividad 2 · CSS | SENDERANDO</title>
+
+  <link rel="icon"
+        href="../imagenes/favicon.png"
+        type="image/png">
+
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+
 <body>
-  <header><p class="etiqueta">Actividad 2 · CSS</p><h1>Da estilo a SENDERANDO con CSS</h1><p>Convierte una estructura HTML clara en una web agradable, legible y adaptable.</p></header>
-  <nav class="manual-nav" aria-label="Navegación del centro de repaso"><span class="nav-label">Centro de repaso:</span><a href="../index.html">Inicio</a><a href="html.html">Actividad 1</a><a href="css.html" aria-current="page">Actividad 2</a><a href="formulario.html">Actividad 3</a><a href="../test.html">Tests</a></nav>
+
+  <!-- CABECERA -->
+  <header>
+    <p class="etiqueta">Actividad 2 · CSS</p>
+
+    <h1>Da estilo a SENDERANDO con CSS</h1>
+
+    <p>
+      Convierte tu página HTML en una web atractiva
+      utilizando tus primeros estilos CSS.
+    </p>
+  </header>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="manual-nav"
+       aria-label="Navegación del centro de repaso">
+
+    <span class="nav-label">Centro de repaso:</span>
+
+    <a href="../index.html">Inicio</a>
+    <a href="html.html">Actividad 1</a>
+    <a href="css.html" aria-current="page">Actividad 2</a>
+    <a href="formulario.html">Actividad 3</a>
+    <a href="../test.html">Tests</a>
+  </nav>
+
   <main id="contenido">
-    <section><h2>Reto</h2><p>Parte de tu página de la actividad 1 y crea una versión visual con una hoja externa llamada <code>estilos.css</code>. Conserva el HTML semántico y enlaza la hoja con <code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code>.</p><p class="aviso"><strong>Una solución no es una plantilla obligatoria:</strong> puedes elegir otros selectores, nombres de clase u organización de reglas si el resultado es funcional, legible y responsive.</p></section>
-    <section><h2>Modelo y solución</h2><div class="accesos"><a class="acceso" href="../actividad-css/index.html" target="_blank" rel="noopener"><strong>Abrir el modelo con CSS</strong><span>Incluye cabecera, navegación, tarjetas, tabla, vídeo y pie de página.</span></a><a class="acceso" href="../soluciones/css/index.html" target="_blank" rel="noopener"><strong>Ver una posible solución</strong><span>Úsala para comparar decisiones, no para reemplazar tu propio trabajo.</span></a></div></section>
-    <section><h2>Construye por componentes</h2><ol class="pasos"><li><strong>Base visual.</strong> Define una tipografía de sistema, color de texto y fondo suave. Aplica <code>box-sizing: border-box</code> para que los tamaños sean previsibles.</li><li><strong>Cabecera y navegación.</strong> Crea contraste entre el encabezado y el contenido. Convierte el menú en una fila con Flexbox y permite que salte de línea en pantallas estrechas.</li><li><strong>Contenido y rutas.</strong> Centra el ancho máximo del <code>main</code>. Para las rutas, usa tarjetas con Grid; las imágenes deben usar <code>width: 100%</code> y mantener una proporción agradable.</li><li><strong>Tabla y vídeo.</strong> Da a la tabla bordes y encabezados distinguibles. Encierra el <code>iframe</code> en un contenedor que conserve la relación 16/9.</li><li><strong>Diseño responsive.</strong> Añade una media query para una pantalla pequeña: una sola columna de tarjetas, espacios ajustados y navegación cómoda al tacto.</li></ol></section>
-    <section><h2>Comprueba</h2><ul><li>La hoja CSS está en un archivo externo y su ruta es correcta.</li><li>El texto tiene contraste suficiente y los enlaces se distinguen.</li><li>La web no genera desplazamiento horizontal en móvil.</li><li>Las imágenes y el vídeo no se deforman.</li><li>La información sigue teniendo sentido si se desactiva CSS.</li></ul><p><a href="../index.html">← Volver al centro de repaso</a></p></section>
-  </main><footer>Laboratorio SENDERANDO · Actividad de CSS</footer>
+
+    <!-- PRESENTACIÓN -->
+    <section>
+      <h2>¿Cuál es tu misión?</h2>
+
+      <p>
+        En la primera actividad construiste la estructura
+        de SENDERANDO utilizando exclusivamente HTML.
+      </p>
+
+      <p>
+        Ahora vas a utilizar <strong>CSS</strong> para
+        mejorar su presentación: colores, espacios,
+        distribución de elementos y apariencia general.
+      </p>
+
+      <p>
+        Debes partir de tus archivos HTML anteriores
+        y crear una hoja de estilos externa llamada
+        <code>estilos.css</code>.
+      </p>
+
+      <p class="aviso">
+        <strong>Importante:</strong>
+        no tienes que conseguir una copia exacta del modelo.
+        Puedes elegir tus colores, tamaños, tipografías
+        y distribución, siempre que cumplas los
+        requisitos mínimos de la actividad.
+      </p>
+    </section>
+
+    <!-- MODELO Y SOLUCIÓN -->
+    <section>
+      <h2>Observa el modelo</h2>
+
+      <p>
+        Antes de comenzar, visita la versión de
+        SENDERANDO que ya tiene CSS aplicado.
+      </p>
+
+      <div class="accesos">
+
+        <a class="acceso"
+           href="../actividad-css/modelo.html"
+           target="_blank"
+           rel="noopener">
+
+          <strong>Abrir el modelo con CSS</strong>
+
+          <span>
+            Observa los colores, el menú,
+            las imágenes y la distribución
+            de los elementos.
+          </span>
+        </a>
+
+        <a class="acceso"
+           href="../soluciones/css/modelo.html"
+           target="_blank"
+           rel="noopener">
+
+          <strong>Ver una posible solución</strong>
+
+          <span>
+            Consulta esta solución después de
+            intentar resolver la actividad.
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- REQUISITOS -->
+    <section>
+      <h2>Requisitos mínimos de CSS</h2>
+
+      <p>
+        Para completar la actividad debes aplicar
+        <strong>los siguientes cinco requisitos</strong>.
+      </p>
+
+      <p>
+        Son contenidos básicos que hemos trabajado
+        y que debes saber utilizar.
+      </p>
+
+      <ol class="pasos">
+
+        <li>
+          <strong>
+            1. Crear y enlazar una hoja CSS externa.
+          </strong>
+
+          <p>
+            Crea un archivo llamado
+            <code>estilos.css</code> y enlázalo
+            desde tus páginas HTML.
+          </p>
+
+          <p>Ejemplo:</p>
+
+          <pre><code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code></pre>
+
+          <p>
+            Comprueba que los estilos se aplican
+            correctamente al abrir la página.
+          </p>
+        </li>
+
+        <li>
+          <strong>
+            2. Utilizar al menos dos tipos de selectores.
+          </strong>
+
+          <p>
+            Debes utilizar, como mínimo, un selector
+            de etiqueta y un selector de clase.
+          </p>
+
+          <p>Por ejemplo:</p>
+
+          <pre><code>/* Selector de etiqueta */
+h1 {
+  color: darkgreen;
+}
+
+/* Selector de clase */
+.destacado {
+  background-color: lightyellow;
+}</code></pre>
+
+          <p>
+            Puedes utilizar también selectores de ID,
+            pseudoclases y selectores combinados
+            si quieres ampliar tu diseño.
+          </p>
+        </li>
+
+        <li>
+          <strong>
+            3. Utilizar Flexbox en algún elemento.
+          </strong>
+
+          <p>
+            Aplica <code>display: flex</code>
+            a un contenedor de tu página.
+          </p>
+
+          <p>
+            Te recomendamos utilizarlo en el menú
+            de navegación para colocar los enlaces
+            uno al lado del otro.
+          </p>
+
+          <p>Ejemplo:</p>
+
+          <pre><code>nav {
+  display: flex;
+  gap: 20px;
+}</code></pre>
+
+          <p>
+            También puedes utilizar Flexbox
+            para organizar las imágenes
+            u otros elementos.
+          </p>
+        </li>
+
+        <li>
+          <strong>
+            4. Utilizar Grid en algún elemento.
+          </strong>
+
+          <p>
+            Aplica <code>display: grid</code>
+            para organizar varios elementos
+            en filas o columnas.
+          </p>
+
+          <p>
+            Por ejemplo, puedes colocar las imágenes
+            de la galería en dos columnas.
+          </p>
+
+          <p>Ejemplo:</p>
+
+          <pre><code>.galeria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}</code></pre>
+
+          <p>
+            Recuerda que necesitas aplicar la clase
+            correspondiente al contenedor HTML.
+          </p>
+        </li>
+
+        <li>
+          <strong>
+            5. Aplicar al menos tres propiedades CSS
+            adicionales.
+          </strong>
+
+          <p>
+            Además de Flexbox y Grid, debes utilizar
+            como mínimo tres propiedades CSS
+            que mejoren el aspecto de la página.
+          </p>
+
+          <p>Por ejemplo:</p>
+
+          <ul>
+            <li>
+              <code>background-color</code>:
+              cambiar el color de fondo.
+            </li>
+
+            <li>
+              <code>color</code>:
+              modificar el color del texto.
+            </li>
+
+            <li>
+              <code>padding</code>:
+              añadir espacio interior.
+            </li>
+
+            <li>
+              <code>margin</code>:
+              separar elementos.
+            </li>
+
+            <li>
+              <code>border</code>:
+              añadir bordes.
+            </li>
+
+            <li>
+              <code>font-family</code>:
+              cambiar la tipografía.
+            </li>
+
+            <li>
+              <code>border-radius</code>:
+              redondear las esquinas.
+            </li>
+          </ul>
+
+          <p>
+            Puedes elegir cualquiera de ellas.
+            No es obligatorio utilizar todas.
+          </p>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- LIBERTAD CREATIVA -->
+    <section>
+      <h2>Personaliza tu página</h2>
+
+      <p>
+        <strong>
+          Los cinco requisitos anteriores son
+          el mínimo obligatorio.
+        </strong>
+      </p>
+
+      <p>
+        A partir de ahí, tienes libertad para
+        mejorar el diseño de SENDERANDO.
+      </p>
+
+      <p>Algunas ideas:</p>
+
+      <ul>
+        <li>
+          Utilizar colores relacionados con la naturaleza.
+        </li>
+
+        <li>
+          Diseñar una cabecera con fondo e imagen.
+        </li>
+
+        <li>
+          Mejorar el menú de navegación.
+        </li>
+
+        <li>
+          Añadir sombras o bordes a las secciones.
+        </li>
+
+        <li>
+          Presentar las rutas como tarjetas.
+        </li>
+
+        <li>
+          Mejorar el aspecto de la tabla.
+        </li>
+
+        <li>
+          Dar estilo a las imágenes y al vídeo.
+        </li>
+
+        <li>
+          Añadir efectos al pasar el ratón
+          sobre los enlaces.
+        </li>
+
+        <li>
+          Adaptar la página a pantallas móviles
+          mediante media queries.
+        </li>
+      </ul>
+
+      <p class="aviso">
+        <strong>¡Puedes ir más allá!</strong>
+        Puedes incorporar todas las mejoras
+        que quieras, siempre que mantengas
+        una página legible, navegable y accesible.
+        No es necesario que tu diseño sea
+        idéntico al de tus compañeros.
+      </p>
+    </section>
+
+    <!-- RECURSOS -->
+    <section>
+      <h2>Manuales de consulta</h2>
+
+      <p>
+        Si necesitas recordar cómo se utilizan
+        los selectores o las propiedades CSS,
+        consulta los siguientes materiales:
+      </p>
+
+      <ul>
+        <li>
+          <a href="https://cssesencial.vercel.app/"
+             target="_blank"
+             rel="noopener noreferrer">
+            CSS esencial
+          </a>
+          — Para recordar los conceptos básicos.
+        </li>
+
+        <li>
+          <a href="https://resumencss.vercel.app/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Manual completo de CSS
+          </a>
+          — Para consultar propiedades
+          y ampliar conocimientos.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ENTREGA -->
+    <section>
+      <h2>¿Qué tienes que entregar?</h2>
+
+      <p>
+        Debes entregar tu proyecto SENDERANDO
+        con los archivos HTML y su hoja
+        de estilos CSS.
+      </p>
+
+      <p>
+        Antes de comprimir tu carpeta,
+        revisa esta lista:
+      </p>
+
+      <ul>
+        <li>
+          <input type="checkbox">
+          He creado una hoja de estilos externa.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          He utilizado al menos dos tipos
+          de selectores CSS.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          He aplicado Flexbox a un contenedor.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          He aplicado Grid a un contenedor.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          He utilizado al menos tres propiedades
+          CSS adicionales.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          La navegación entre las páginas funciona.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          Las imágenes y el vídeo se muestran
+          correctamente.
+        </li>
+
+        <li>
+          <input type="checkbox">
+          El texto es legible y tiene
+          suficiente contraste con el fondo.
+        </li>
+      </ul>
+
+      <p>
+        <strong>Entrega:</strong>
+        comprime la carpeta del proyecto en
+        un archivo ZIP e inclúyelo en la tarea
+        correspondiente del campus.
+      </p>
+    </section>
+
+    <!-- PIE DE LA ACTIVIDAD -->
+    <p>
+      <a href="../index.html">
+        ← Volver al centro de repaso
+      </a>
+    </p>
+
+  </main>
+
+  <footer>
+    <p>
+      Laboratorio SENDERANDO · Actividad 2 de CSS
+    </p>
+  </footer>
+
 </body>
 </html>

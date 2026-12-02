@@ -1,9 +1,456 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solución HTML · SENDERANDO</title><link rel="icon" href="../../imagenes/favicon.png" type="image/png"></head>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Solución comentada del modelo HTML · SENDERANDO</title>
+<style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f7f4;
+        color: #233329;
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      a {
+        color: #1c5f4b;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      .hero {
+        background: #173f34;
+        color: #fff;
+        padding: 42px 0;
+      }
+      .hero h1 {
+        font-size: clamp(1.7rem, 4vw, 2.7rem);
+        line-height: 1.15;
+        margin: 0 0 12px;
+      }
+      .hero p {
+        max-width: 760px;
+        margin: 0;
+      }
+      .hero a {
+        color: #d4ffeb;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 0.83rem;
+        font-weight: 700;
+        background: #e0efe7;
+        color: #234c38;
+        padding: 4px 11px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+      }
+      .layout {
+        padding-top: 26px;
+        padding-bottom: 48px;
+      }
+      .note {
+        border-left: 4px solid #347758;
+        background: #ecf5ee;
+        padding: 16px 18px;
+        margin: 18px 0 28px;
+      }
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 18px 0 28px;
+      }
+      .toc a {
+        background: #fff;
+        border: 1px solid #cddbd1;
+        border-radius: 8px;
+        padding: 8px 12px;
+        text-decoration: none;
+      }
+      .manual-nav,
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .manual-nav {
+        padding: 14px max(20px, calc((100% - 1060px) / 2));
+        background: #0e3027;
+      }
+      .manual-nav a { color: #d4ffeb; }
+      .nav-label { font-weight: 700; }
+      details { margin-top: 16px; }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: #184936;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #d6e0d9;
+        border-radius: 12px;
+        padding: clamp(16px, 3vw, 30px);
+        margin: 24px 0;
+        box-shadow: 0 2px 6px #183a2110;
+      }
+      .panel h2 {
+        margin-top: 0;
+        font-size: 1.45rem;
+      }
+      .panel h3 {
+        margin-top: 22px;
+      }
+      p,
+      li {
+        max-width: 95ch;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+      }
+      th,
+      td {
+        border: 1px solid #cbd9d0;
+        text-align: left;
+        padding: 9px 12px;
+      }
+      th {
+        background: #eff4f0;
+      }
+      code {
+        font-family: Consolas, Monaco, monospace;
+        font-size: 0.92em;
+      }
+      p code,
+      li code,
+      td code {
+        background: #f0f3f1;
+        padding: 2px 4px;
+        border-radius: 3px;
+      }
+      .source {
+        background: #172420;
+        color: #e9fff0;
+        border-radius: 10px;
+        padding: 20px;
+        overflow: auto;
+        white-space: pre;
+        tab-size: 2;
+        font:
+          13px/1.55 Consolas,
+          Monaco,
+          monospace;
+        max-height: 680px;
+      }
+      .source code {
+        font: inherit;
+      }
+      .hint {
+        font-size: 0.92rem;
+        color: #546459;
+      }
+      .foot {
+        padding: 22px;
+        background: #e3ece5;
+        border-top: 1px solid #cddbd1;
+      }
+      .foot p {
+        margin: 0;
+      }
+      .check li {
+        margin: 6px 0;
+      }
+    </style>
+</head>
 <body>
-  <header><h1>SENDERANDO</h1><p>Descubre nuevos rincones, paso a paso.</p></header>
-  <nav aria-label="Principal"><a href="#rutas">Rutas</a> | <a href="#horario">Horario</a> | <a href="consejos.html">Consejos</a></nav>
-  <main><section><h2>Una posible solución de HTML</h2><p>Este ejemplo es una alternativa funcional para comparar después de realizar la actividad. No es la única estructura válida.</p></section><section id="rutas"><h2>Nuestras rutas</h2><article><h3>Ruta del bosque</h3><img src="../../imagenes/paseo.jpg" alt="Pasarela de madera entre árboles"><p>Un paseo de 6 km y dificultad baja.</p></article><article><h3>Ruta del mirador</h3><img src="../../imagenes/consejos.png" alt="Material para preparar una salida de senderismo"><p>Una ruta de 8 km y dificultad media.</p></article></section><section id="horario"><h2>Horario de la excursión</h2><table><caption>Programa de la salida</caption><tr><th scope="col">Hora</th><th scope="col">Actividad</th></tr><tr><td>09:00</td><td>Bienvenida</td></tr><tr><td>09:30</td><td>Caminata</td></tr><tr><td>12:00</td><td>Regreso</td></tr></table></section><section><h2>Qué llevar</h2><ul><li>Agua</li><li>Calzado cómodo</li><li>Protección solar</li></ul></section></main>
-  <footer><p>SENDERANDO · Solución de autoevaluación</p></footer>
-</body></html>
+<header class="hero">
+
+<div class="wrap">
+<span class="pill">Autoevaluación · HTML5</span>
+<h1>Una posible solución HTML: modelo SENDERANDO</h1>
+<p>Código completo de la página de rutas, fiel al modelo de la actividad, con comentarios que explican cada bloque. No es la única solución válida.</p>
+</div>
+</header><nav aria-label="Navegación del centro de repaso" class="manual-nav">
+<span class="nav-label">Centro de repaso:</span><a href="../../index.html">Inicio</a><a href="../../instrucciones/html.html">Actividad 1</a><a href="../../instrucciones/css.html">Actividad 2</a><a href="../../instrucciones/formulario.html">Actividad 3</a><a href="../../test.html">Tests</a>
+</nav>
+<main class="wrap layout">
+<p class="note"><strong>Importante:</strong> el diseño de esta guía utiliza CSS para facilitar la lectura, pero el código que se muestra abajo es HTML sin estilos. Se conserva el contenido y la estructura del modelo. Los comentarios añadidos son explicaciones didácticas.</p>
+<nav aria-label="Contenido de la solución" class="toc"><a href="#conceptos">Qué hace cada estructura</a><a href="#codigo-index">Código completo del modelo</a><a href="#verificacion">Comprueba tu trabajo</a></nav>
+<section class="panel" id="conceptos"><h2>1. Explicación de las estructuras utilizadas</h2>
+<p>Estas explicaciones corresponden <strong>al modelo actual</strong> de SENDERANDO. Los comentarios del código indican dónde se utiliza cada estructura.</p>
+<div class="table-scroll"><table><thead><tr><th>Concepto</th><th>Etiquetas y atributos</th><th>Función en SENDERANDO</th></tr></thead><tbody>
+<tr><th scope="row">Documento HTML</th><td><code>DOCTYPE, html, head, body</code></td><td>Establecen la estructura, el idioma y los metadatos de la página.</td></tr>
+<tr><th scope="row">Cabecera</th><td><code>header, h1, p</code></td><td>Presenta el nombre SENDERANDO y su lema.</td></tr>
+<tr><th scope="row">Navegación</th><td><code>nav, a, href, id</code></td><td>Los enlaces con <code>#</code> desplazan a Nosotros, Senderos, Galería y Vídeo; otro enlace abre <code>consejos.html</code>.</td></tr>
+<tr><th scope="row">Secciones y tarjetas</th><td><code>main, section, div, article</code></td><td>Organizan la presentación, las dos rutas y los contenidos de la web. Las clases <code>tarjetas</code> y <code>tarjeta</code> se utilizarán en CSS.</td></tr>
+<tr><th scope="row">Listas</th><td><code>ul, li</code></td><td>Las características de las rutas se presentan como una lista desordenada.</td></tr>
+<tr><th scope="row">Imágenes</th><td><code>img, src, alt, width, height</code></td><td>Las rutas muestran imágenes con descripción alternativa y tamaño indicado en HTML.</td></tr>
+<tr><th scope="row">Galería</th><td><code>figure, figcaption, div class="fotos"</code></td><td>La galería contiene tres figuras; cada una agrupa imagen y pie de foto. Más adelante se puede distribuir con Flexbox.</td></tr>
+<tr><th scope="row">Tabla</th><td><code>table, caption, thead, tbody, tr, th, td</code></td><td>Presenta tres columnas: Hora, Actividad y Lugar.</td></tr>
+<tr><th scope="row">Unir filas</th><td><code>rowspan="2"</code></td><td>La celda 09:30-11:00 ocupa las dos filas de Caminata y Observación de flora.</td></tr>
+<tr><th scope="row">Unir columnas</th><td><code>colspan="2"</code></td><td>Regreso y despedida ocupa las columnas Actividad y Lugar.</td></tr>
+<tr><th scope="row">Vídeo</th><td><code>iframe, src, title</code></td><td>Inserta un vídeo de YouTube y le asigna un título accesible.</td></tr>
+<tr><th scope="row">Pie de página</th><td><code>footer, a</code></td><td>Muestra el mensaje final y enlaza a Consejos.</td></tr>
+<tr><th scope="row">Comentarios</th><td><code>&lt;!-- comentario --&gt;</code></td><td>Describen la finalidad de cada bloque sin aparecer en la página.</td></tr>
+</tbody></table></div>
+<p><strong>Observa:</strong> el modelo tiene una lista <code>ul</code>, pero no una lista <code>ol</code>; tampoco contiene un bloque <code>aside</code>. No vamos a afirmar que existen elementos que el alumno no puede ver en el ejemplo.</p>
+<p><strong>Sobre CSS:</strong> las clases <code>tarjetas</code>, <code>tarjeta</code>, <code>fotos</code> y <code>video</code> solo identifican elementos. La distribución con Grid o Flexbox se aplicará en la siguiente actividad, no en esta.</p>
+</section>
+<section class="panel" id="codigo-index"><h2>2. Código completo de <code>modelo.html</code></h2>
+<p>Este código reproduce el modelo de rutas que se pide al alumnado: secciones Nosotros, Senderos, Galería, Programa de actividades y Vídeo, además de la navegación y el pie de página. Los comentarios aclaran la función de cada estructura.</p>
+<p><strong>Importante sobre las rutas:</strong> <code>imagenes/paseo.jpg</code> y <code>imagenes/favicon.png</code> se buscan dentro de la carpeta <code>imagenes</code> situada al lado del HTML. Si guardas el archivo en otra carpeta, tendrás que ajustar las rutas relativas.</p>
+<p><strong>Nota sobre el enlace «Centro de repaso»:</strong> el modelo original utiliza <code>href="index.html"</code>. En el proyecto del alumnado, si la página principal también se llama <code>index.html</code>, ese enlace apuntará a la propia página. Para enlazar con el centro de repaso desplegado se necesitaría su URL real.</p>
+<p><strong>Fuentes de imágenes:</strong> el modelo no contiene atribuciones completas para todas las fotografías. Al entregar el trabajo, añade la fuente real de cada imagen y verifica su licencia; los textos de <code>figcaption</code> por sí solos describen la foto, pero no identifican a sus autores.</p>
+<details open=""><summary>Mostrar u ocultar el HTML completo comentado</summary><pre class="source"><code id="codigo-modelo">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Senderando | Nuestras rutas&lt;/title&gt;
+    &lt;link rel="icon" href="imagenes/favicon.png" type="image/png"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;!-- CABECERA: header presenta el nombre y el lema de la empresa. --&gt;
+    &lt;header&gt;
+        &lt;h1&gt;SENDERANDO&lt;/h1&gt;
+        &lt;p&gt;Descubre nuevos rincones, paso a paso.&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;!-- NAVEGACIÓN: los enlaces con # apuntan al id de una sección. --&gt;
+    &lt;!-- El enlace a consejos.html lleva a la segunda página. --&gt;
+    &lt;nav aria-label="Navegación del modelo"&gt;
+        &lt;a href="index.html"&gt;Centro de repaso&lt;/a&gt;
+        &lt;a href="#presentacion"&gt;Nosotros&lt;/a&gt;
+        &lt;a href="#senderos"&gt;Senderos&lt;/a&gt;
+        &lt;a href="#galeria"&gt;Galería&lt;/a&gt;
+        &lt;a href="#video"&gt;Vídeo&lt;/a&gt;
+        &lt;a href="consejos.html"&gt;Consejos&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- MAIN: contenido principal de esta página. --&gt;
+    &lt;main&gt;
+
+        &lt;!-- PRESENTACIÓN: section divide el contenido por temas. --&gt;
+        &lt;section id="presentacion"&gt;
+            &lt;h2&gt;Nosotros&lt;/h2&gt;
+
+            &lt;p&gt;
+                En Senderando organizamos excursiones
+                para disfrutar de la naturaleza.
+            &lt;/p&gt;
+
+            &lt;p&gt;
+                Descubre paisajes y aprende a cuidar
+                el entorno con nuestras rutas.
+            &lt;/p&gt;
+
+            &lt;h3&gt;Características de nuestras rutas&lt;/h3&gt;
+
+            &lt;!-- UL: lista desordenada, porque no hay una secuencia de pasos. --&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Rutas de diferente dificultad.&lt;/li&gt;
+                &lt;li&gt;Actividades en plena naturaleza.&lt;/li&gt;
+                &lt;li&gt;Excursiones para todos los públicos.&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+
+        &lt;!-- SENDEROS: div agrupa las tarjetas; las clases servirán después en CSS. --&gt;
+        &lt;!-- Sin CSS, 'tarjetas' y 'tarjeta' no cambian la presentación. --&gt;
+        &lt;section id="senderos"&gt;
+            &lt;h2&gt;Nuestros senderos&lt;/h2&gt;
+            &lt;p&gt;Elige tu próxima aventura.&lt;/p&gt;
+
+            &lt;div class="tarjetas"&gt;
+
+                &lt;!-- ARTICLE: cada tarjeta presenta una ruta independiente. --&gt;
+                &lt;article class="tarjeta"&gt;
+                    &lt;img
+                        src="imagenes/paseo.jpg"
+                        alt="Pasarela de madera en un bosque"
+                        width="300"
+                        height="200"
+                    &gt;
+
+                    &lt;h3&gt;Ruta del bosque&lt;/h3&gt;
+                    &lt;p&gt;Distancia: 6 km&lt;/p&gt;
+                    &lt;p&gt;Dificultad: baja&lt;/p&gt;
+                &lt;/article&gt;
+
+                &lt;article class="tarjeta"&gt;
+                    &lt;img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+                        alt="Bosque iluminado por el sol"
+                        width="300"
+                        height="200"
+                    &gt;
+
+                    &lt;h3&gt;Ruta del mirador&lt;/h3&gt;
+                    &lt;p&gt;Distancia: 8 km&lt;/p&gt;
+                    &lt;p&gt;Dificultad: media&lt;/p&gt;
+                &lt;/article&gt;
+
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- GALERÍA: figuras con imagen y texto descriptivo debajo. --&gt;
+        &lt;section id="galeria"&gt;
+            &lt;h2&gt;Imágenes de la ruta&lt;/h2&gt;
+
+            &lt;p&gt;
+                Algunos paisajes que podemos encontrar
+                durante nuestras excursiones.
+            &lt;/p&gt;
+
+            &lt;!-- Este div reúne las fotos. En la actividad CSS podrá usar Flexbox. --&gt;
+            &lt;div class="fotos"&gt;
+
+                &lt;figure&gt;
+                    &lt;img src="imagenes/paseo.jpg"
+                         alt="Pasarela de madera en un bosque"
+                         width="300"
+                         height="200"&gt;
+                    &lt;figcaption&gt;Paseo por el bosque&lt;/figcaption&gt;
+                &lt;/figure&gt;
+
+                &lt;figure&gt;
+                    &lt;img src="imagenes/paseo.jpg"
+                         alt="Sendero entre árboles"
+                         width="300"
+                         height="200"&gt;
+                    &lt;figcaption&gt;Sendero natural&lt;/figcaption&gt;
+                &lt;/figure&gt;
+
+                &lt;figure&gt;
+                    &lt;img src="imagenes/paseo.jpg"
+                         alt="Ruta de senderismo"
+                         width="300"
+                         height="200"&gt;
+                    &lt;figcaption&gt;Vistas del mirador&lt;/figcaption&gt;
+                &lt;/figure&gt;
+
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- TABLA: agrupa horarios, actividades y lugares. --&gt;
+        &lt;section&gt;
+            &lt;h2&gt;Programa de actividades&lt;/h2&gt;
+
+            &lt;table&gt;
+                &lt;caption&gt;Horario de la excursión&lt;/caption&gt;
+
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Hora&lt;/th&gt;
+                        &lt;th&gt;Actividad&lt;/th&gt;
+                        &lt;th&gt;Lugar&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+
+                &lt;tbody&gt;
+                    &lt;tr&gt;
+                        &lt;th scope="row"&gt;09:00&lt;/th&gt;
+                        &lt;td&gt;Bienvenida&lt;/td&gt;
+                        &lt;td&gt;Punto de encuentro&lt;/td&gt;
+                    &lt;/tr&gt;
+
+                    &lt;!-- ROWSPAN=2: una sola celda de hora se extiende por dos filas. --&gt;
+                    &lt;tr&gt;
+                        &lt;th scope="row" rowspan="2"&gt;09:30-11:00&lt;/th&gt;
+                        &lt;td&gt;Caminata&lt;/td&gt;
+                        &lt;td&gt;Sendero&lt;/td&gt;
+                    &lt;/tr&gt;
+
+                    &lt;!-- No repetimos la hora: está ocupada por el rowspan anterior. --&gt;
+                    &lt;tr&gt;
+                        &lt;td&gt;Observación de flora&lt;/td&gt;
+                        &lt;td&gt;Bosque&lt;/td&gt;
+                    &lt;/tr&gt;
+
+                    &lt;!-- COLSPAN=2: une las columnas Actividad y Lugar. --&gt;
+                    &lt;tr&gt;
+                        &lt;th scope="row"&gt;12:00&lt;/th&gt;
+                        &lt;td colspan="2"&gt;Regreso y despedida&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+
+        &lt;!-- VÍDEO: iframe incrusta el reproductor de YouTube. --&gt;
+        &lt;!-- title describe su contenido; el vídeo puede tener restricciones externas. --&gt;
+        &lt;section id="video" class="video"&gt;
+            &lt;h2&gt;Descubre la naturaleza en vídeo&lt;/h2&gt;
+            &lt;p&gt;Disfruta de este vídeo sobre la naturaleza.&lt;/p&gt;
+
+            &lt;iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/6v2L2UGZJAM"
+                title="Vídeo sobre la naturaleza"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen&gt;
+            &lt;/iframe&gt;
+        &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    &lt;!-- FOOTER: cierre del sitio y enlace a la página de consejos. --&gt;
+    &lt;footer&gt;
+        &lt;p&gt;Senderando · Disfruta y respeta la naturaleza&lt;/p&gt;
+        &lt;p&gt;&lt;a href="consejos.html"&gt;Consejos para tu ruta&lt;/a&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+</section>
+
+<section class="panel" id="verificacion"><h2>3. Comprueba tu trabajo con el modelo</h2>
+<p>Comprueba estos aspectos en tu página de rutas antes de darla por terminada:</p>
+<ul class="check">
+<li>La cabecera tiene el nombre SENDERANDO y el lema.</li>
+<li>El menú contiene los enlaces Centro de repaso, Nosotros, Senderos, Galería, Vídeo y Consejos.</li>
+<li>Las anclas funcionan y cada <code>id</code> es único.</li>
+<li>La sección Nosotros muestra dos párrafos y una lista <code>ul</code> con tres características.</li>
+<li>La sección Senderos tiene dos artículos: Ruta del bosque y Ruta del mirador.</li>
+<li>La galería contiene tres elementos <code>figure</code>, con imágenes y <code>figcaption</code>.</li>
+<li>Las imágenes tienen rutas válidas, <code>alt</code> descriptivo y dimensiones.</li>
+<li>La tabla muestra tres columnas y utiliza <code>rowspan="2"</code> en 09:30-11:00 y <code>colspan="2"</code> en Regreso y despedida.</li>
+<li>El vídeo está incrustado mediante <code>iframe</code> con un <code>title</code> descriptivo.</li>
+<li>Los enlaces a <code>consejos.html</code> funcionan y el archivo existe.</li>
+<li>Has documentado las fuentes y comprobado los permisos de las imágenes.</li>
+<li>Has incluido comentarios HTML y no has utilizado CSS ni JavaScript en esta fase.</li>
+</ul>
+<p><strong>Esta es una posible solución.</strong> Tu código puede ser diferente y ser igualmente válido si respeta el contenido, la estructura, los requisitos de accesibilidad y la navegación exigidos.</p>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>SENDERANDO · Material de autoevaluación de HTML5</p>
+<nav aria-label="Navegación del pie de página" class="footer-nav">
+<a href="../../index.html">Volver al laboratorio inicial</a>
+<a href="../../instrucciones/html.html">Instrucciones de HTML</a>
+<a href="consejos.html">Solución de consejos</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

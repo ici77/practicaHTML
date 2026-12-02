@@ -1,2 +1,440 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Consejos · Solución HTML</title><link rel="icon" href="../../imagenes/favicon.png" type="image/png"></head><body><header><h1>SENDERANDO</h1><p>Consejos para disfrutar de la ruta.</p></header><nav><a href="modelo.html">Inicio</a> | <a href="#preparacion">Preparación</a></nav><main><section id="preparacion"><h2>Antes de salir</h2><ol><li>Consulta la previsión meteorológica.</li><li>Prepara agua y comida suficiente.</li><li>Informa a alguien de tu recorrido.</li></ol></section><section><h2>Respeta el entorno</h2><p>Camina por los senderos señalizados, no dejes residuos y evita molestar a la fauna.</p></section></main><footer>SENDERANDO · Solución de autoevaluación</footer></body></html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solución orientativa · Consejos · SENDERANDO</title>
+    <link rel="icon" href="../../imagenes/favicon.png" type="image/png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f7f4;
+        color: #233329;
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      a {
+        color: #1c5f4b;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      .hero {
+        background: #173f34;
+        color: #fff;
+        padding: 42px 0;
+      }
+      .hero h1 {
+        font-size: clamp(1.7rem, 4vw, 2.7rem);
+        line-height: 1.15;
+        margin: 0 0 12px;
+      }
+      .hero p {
+        max-width: 760px;
+        margin: 0;
+      }
+      .hero a {
+        color: #d4ffeb;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 0.83rem;
+        font-weight: 700;
+        background: #e0efe7;
+        color: #234c38;
+        padding: 4px 11px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+      }
+      .layout {
+        padding-top: 26px;
+        padding-bottom: 48px;
+      }
+      .note {
+        border-left: 4px solid #347758;
+        background: #ecf5ee;
+        padding: 16px 18px;
+        margin: 18px 0 28px;
+      }
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 18px 0 28px;
+      }
+      .toc a {
+        background: #fff;
+        border: 1px solid #cddbd1;
+        border-radius: 8px;
+        padding: 8px 12px;
+        text-decoration: none;
+      }
+      .manual-nav,
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .manual-nav {
+        padding: 14px max(20px, calc((100% - 1060px) / 2));
+        background: #0e3027;
+      }
+      .manual-nav a { color: #d4ffeb; }
+      .nav-label { font-weight: 700; }
+      details { margin-top: 16px; }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: #184936;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #d6e0d9;
+        border-radius: 12px;
+        padding: clamp(16px, 3vw, 30px);
+        margin: 24px 0;
+        box-shadow: 0 2px 6px #183a2110;
+      }
+      h2 {
+        font-size: 1.4rem;
+        margin-top: 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #dce5df;
+        text-align: left;
+        vertical-align: top;
+        padding: 10px;
+      }
+      th {
+        width: 26%;
+        color: #184936;
+      }
+      code {
+        background: #eff3ef;
+        padding: 2px 4px;
+        border-radius: 3px;
+      }
+      pre {
+        background: #182820;
+        color: #f1f8f2;
+        overflow: auto;
+        padding: 22px;
+        border-radius: 9px;
+        white-space: pre;
+        tab-size: 2;
+        line-height: 1.5;
+        font-size: 0.86rem;
+      }
+      pre code {
+        background: none;
+        color: inherit;
+        padding: 0;
+      }
+      footer {
+        padding: 24px 0;
+        background: #e5eee7;
+        text-align: center;
+      }
+      .checklist li {
+        margin: 8px 0;
+      }
+      .small {
+        color: #455b4d;
+        font-size: 0.92rem;
+      }
+      caption {
+        text-align: left;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 650px) {
+        th,
+        td {
+          display: block;
+          width: 100%;
+          padding: 7px 4px;
+        }
+        th {
+          border-bottom: 0;
+        }
+        td {
+          padding-bottom: 14px;
+        }
+        pre {
+          padding: 14px;
+          font-size: 0.76rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+         
+    <nav class="manual-nav" aria-label="Navegación del centro de repaso">
+      <span class="nav-label">Centro de repaso:</span
+      ><a href="../../index.html">Inicio</a
+      ><a href="../../instrucciones/html.html">Actividad 1</a
+      ><a href="../../instrucciones/css.html">Actividad 2</a
+      ><a href="../../instrucciones/formulario.html">Actividad 3</a><a href="../../test.html">Tests</a>
+    </nav>
+      <div class="wrap">
+        <span class="pill">Autoevaluación · HTML5</span>
+        <h1>Una posible solución: página de consejos</h1>
+        <p>
+          Aprende a estructurar <strong>consejos.html</strong> y comprende el
+          código utilizado. Esta página de explicación tiene CSS para facilitar
+          la lectura;
+          <strong>el ejemplo que debes construir solo utiliza HTML</strong>.
+        </p>
+      </div>
+    </header>
+    <main class="wrap layout">
+      <p class="note">
+        <strong>Recuerda:</strong> no existe una única solución correcta. Tu
+        HTML puede ser diferente si está bien estructurado, los enlaces
+        funcionan y se cumplen los requisitos. Compara tu trabajo antes de
+        consultar el código.
+      </p>
+      <nav class="toc" aria-label="Contenido de esta guía">
+        <a href="#estructuras">1. Explicación de etiquetas</a
+        ><a href="#codigo">2. Código completo</a
+        ><a href="#comprobacion">3. Autoevaluación</a>
+      </nav>
+      <section class="panel" id="estructuras">
+        <h2>1. ¿Qué estructuras HTML se utilizan?</h2>
+        <table>
+          <caption>
+            Elementos del ejemplo y su función
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Elemento</th>
+              <th scope="col">Explicación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>&lt;!doctype html&gt;</code></th>
+              <td>
+                Indica al navegador que el documento utiliza HTML moderno.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;head&gt;</code></th>
+              <td>
+                Incluye codificación, configuración de pantalla y título de la
+                pestaña.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;header&gt;</code></th>
+              <td>
+                Presenta el nombre de la empresa y un texto introductorio.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>&lt;nav&gt;</code> y <code>&lt;a&gt;</code>
+              </th>
+              <td>
+                Crean la navegación. <code>href="modelo.html"</code> lleva a
+                otro archivo; <code>href="#preparacion"</code> lleva a una
+                sección de la misma página.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>
+              </th>
+              <td>
+                Delimitan el contenido principal y lo agrupan en apartados con
+                títulos <code>h2</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>&lt;ol&gt;</code> y <code>&lt;li&gt;</code>
+              </th>
+              <td>
+                Enumeran los pasos de preparación cuando interesa expresar un
+                orden.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>&lt;ul&gt;</code> y <code>&lt;li&gt;</code>
+              </th>
+              <td>Agrupan recomendaciones sin un orden obligatorio.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;img&gt;</code></th>
+              <td>
+                Muestra una imagen: <code>src</code> señala dónde está;
+                <code>alt</code> ofrece una descripción; <code>width</code> y
+                <code>height</code> establecen sus dimensiones.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>
+              </th>
+              <td>
+                Agrupan la imagen y su descripción. Si procede de terceros, el
+                pie debe identificar autoría, fuente y enlace.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;footer&gt;</code></th>
+              <td>Cierra la página e incluye un enlace de regreso.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;!-- ... --&gt;</code></th>
+              <td>
+                Los comentarios ayudan a entender el código y no aparecen en la
+                página.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small">
+          Importante sobre las rutas:
+          <code>../../imagenes/consejos.png</code> solo funcionará si las
+          carpetas están distribuidas como en este ejemplo. Si tu archivo HTML
+          está en la carpeta principal junto a <code>imagenes</code>, usarás
+          <code>imagenes/consejos.png</code>. Si tu página principal se llama
+          <code>index.html</code>, enlaza a ese nombre en vez de
+          <code>modelo.html</code>.
+        </p>
+      </section>
+      <section class="panel" id="codigo">
+        <h2>2. Código completo de <code>consejos.html</code></h2>
+        <p>
+          Este es el código de una posible solución, comentado por bloques.
+          Puedes leerlo y compararlo con tu propia página. No tiene CSS ni
+          JavaScript.
+        </p>
+        <details>
+          <summary>Mostrar el código de <code>consejos.html</code></summary>
+          <pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Recomendaciones prácticas de Caminando Senderos para preparar una salida de senderismo.&quot;&gt;
+  &lt;title&gt;Caminando Senderos | Consejos para senderistas&lt;/title&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;imagenes/favicon.png&quot; type=&quot;image/x-icon&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Segunda página del modelo didáctico: solo HTML. --&gt;
+  &lt;a href=&quot;#contenido&quot;&gt;Volver a la página principal&lt;/a&gt;
+  &lt;header&gt;
+    &lt;h1&gt;SENDERANDO&lt;/h1&gt;
+    &lt;p&gt;Consejos para disfrutar de cada excursión.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;nav aria-label=&quot;Navegación principal&quot;&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Centro de repaso&lt;/a&gt; |
+    &lt;a href=&quot;modelo.html&quot;&gt;Volver a la ruta&lt;/a&gt; |
+  &lt;/nav&gt;
+
+  &lt;main id=&quot;contenido&quot;&gt;
+    &lt;section aria-labelledby=&quot;preparacion&quot;&gt;
+      &lt;h2 id=&quot;preparacion&quot;&gt;Prepara tu mochila&lt;/h2&gt;
+      &lt;p&gt;Una buena planificación hace la caminata más cómoda y segura. Antes de salir, revisa el recorrido y ten en cuenta las necesidades del grupo.&lt;/p&gt;
+      &lt;h3&gt;Material recomendado&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Asegúrate de consultar &lt;a href=&quot;https://www.eltiempo.es/&quot; target=&quot;_blank&quot;&gt;el tiempo que hará&lt;/a&gt;.&lt;/li&gt;
+        &lt;li&gt;Agua suficiente y una pequeña comida.&lt;/li&gt;
+        &lt;li&gt;Calzado adecuado para caminar.&lt;/li&gt;
+        &lt;li&gt;Protección solar y gorra.&lt;/li&gt;
+        &lt;li&gt;Teléfono con batería y una forma de orientarse.&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;figure&gt;
+        &lt;img src=&quot;imagenes/consejos.png&quot; alt=&quot;Consejos para senderistas&quot; width=&quot;320&quot;&gt;
+        &lt;figcaption&gt;Consejos para senderistas&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;!-- FOOTER: cierre del documento y enlace de regreso. --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;SENDERANDO · Disfruta y respeta la naturaleza&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;modelo.html&quot;&gt;Volver a la página de la ruta&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </details>
+        <p class="small">
+          La imagen <code>consejos.png</code> debe existir en la ruta indicada.
+          El texto de atribución es una indicación didáctica: antes de entregar,
+          reemplázalo por la autoría y fuente reales si corresponde. Comprueba
+          también las condiciones de uso.
+        </p>
+      </section>
+      <section class="panel" id="comprobacion">
+        <h2>3. Comprueba tu trabajo</h2>
+        <ul class="checklist">
+          <li>
+            Mi página de consejos tiene estructura completa: <code>html</code>,
+            <code>head</code> y <code>body</code>.
+          </li>
+          <li>
+            He usado <code>header</code>, <code>nav</code>, <code>main</code>,
+            <code>section</code> y <code>footer</code>.
+          </li>
+          <li>
+            El enlace a la página principal funciona y puedo volver a consejos
+            desde ella.
+          </li>
+          <li>
+            Los enlaces con <code>#</code> llevan a secciones con un
+            <code>id</code> coincidente.
+          </li>
+          <li>
+            La lista ordenada y la lista desordenada tienen el sentido adecuado.
+          </li>
+          <li>
+            La fotografía tiene una ruta válida, texto alternativo y fuente
+            identificada.
+          </li>
+          <li>
+            He incorporado comentarios para reconocer las partes principales.
+          </li>
+          <li>La actividad que he realizado no incluye CSS ni JavaScript.</li>
+        </ul>
+        <p>
+          <strong>Conclusión:</strong> no copies el resultado mecánicamente.
+          Comprueba por qué se usa cada etiqueta y adapta los nombres de
+          archivos y rutas a tu propia carpeta.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>SENDERANDO · Guía de autoevaluación de HTML5</p>
+        <nav class="footer-nav" aria-label="Navegación del pie de página">
+          <a href="../../index.html">Volver al laboratorio inicial</a>
+          <a href="../../instrucciones/html.html">Instrucciones de HTML</a>
+          <a href="modelo.html">Solución de rutas</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
