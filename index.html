@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Actividad final de repaso · HTML5</title>
+  <title>Laboratorio de desarrollo web · HTML5 y CSS</title>
   <link rel="stylesheet" href="estilos.css">
   <link rel="icon" href="imagenes/favicon.png" type="image/x-icon">
   
@@ -12,11 +12,15 @@
 <body>
   <a class="salto" href="#contenido">Saltar al contenido principal</a>
   <header>
-    <p class="etiqueta">Práctica final · HTML5</p>
-    <h1>Construye una web con HTML</h1>
-    <p>Trabajas para Caminando Senderos: observa la ruta y su página de consejos, y recréalas únicamente con HTML.</p>
+    <p class="etiqueta">Centro de repaso</p>
+    <h1>Laboratorio de desarrollo web: HTML5 y CSS</h1>
+    <p>Aprende, practica y comprueba tus conocimientos construyendo paso a paso la web de SENDERANDO.</p>
   </header>
   <main id="contenido">
+    <section aria-labelledby="proyecto"><h2 id="proyecto">Nuestro proyecto: SENDERANDO</h2><p>Trabajarás siempre sobre la misma web de senderismo. Primero construirás su estructura con HTML5, después aplicarás CSS a esas páginas y, por último, añadirás un formulario integrado.</p></section>
+    <section aria-labelledby="actividades"><h2 id="actividades">Tres actividades prácticas</h2><div class="accesos"><a class="acceso" href="instrucciones/html.html"><strong>Actividad 1 · Construye la estructura HTML</strong><span>Observa un modelo sin CSS y crea dos páginas enlazadas.</span></a><a class="acceso" href="instrucciones/css.html"><strong>Actividad 2 · Da estilo con CSS</strong><span>Transforma las mismas páginas con una hoja externa.</span></a><a class="acceso" href="instrucciones/formulario.html"><strong>Actividad 3 · Crea y diseña un formulario</strong><span>Amplía SENDERANDO con una inscripción accesible.</span></a></div><p class="nota">Puedes realizar las actividades en el orden recomendado o volver a cualquiera de ellas cuando lo necesites.</p></section>
+    <section aria-labelledby="biblioteca"><h2 id="biblioteca">Biblioteca de recursos: consulta la teoría cuando la necesites</h2><div class="accesos"><a class="acceso" href="https://resumen-rho.vercel.app/" target="_blank" rel="noopener"><strong>Manual esencial de HTML5</strong><span>Estructura, etiquetas, enlaces y anclas.</span></a><a class="acceso" href="https://multimediahtml.vercel.app/" target="_blank" rel="noopener"><strong>Imágenes y multimedia en HTML5</strong><span>Rutas, alt, figuras, vídeo e incrustaciones.</span></a><a class="acceso" href="https://uf1843uxyaccesibilidad.vercel.app/" target="_blank" rel="noopener"><strong>Accesibilidad y usabilidad</strong><span>Semántica, alternativas textuales y buenas prácticas.</span></a><a class="acceso" href="https://cssesencial.vercel.app/" target="_blank" rel="noopener"><strong>CSS esencial</strong><span>Selectores, colores, cajas y maquetación.</span></a><a class="acceso" href="https://resumencss.vercel.app/" target="_blank" rel="noopener"><strong>Manual completo de CSS</strong><span>Material de ampliación de CSS.</span></a></div></section>
+    <section aria-labelledby="test"><h2 id="test">Test de conocimientos</h2><p>Comprueba lo aprendido con el <a href="test.html"><strong>Test de repaso de HTML5 · 30 preguntas</strong></a>. Mantiene la corrección automática y las explicaciones.</p></section>
     <section aria-labelledby="objetivo">
       <h2 id="objetivo">Objetivo de la actividad</h2>
       <p>Repasar los conocimientos básicos de HTML5: estructura del documento, etiquetas semánticas, encabezados, párrafos, listas, tablas, enlaces, imágenes, multimedia, accesibilidad y usabilidad.</p>
@@ -27,7 +31,7 @@
       <h2 id="instrucciones">Qué tienes que hacer</h2>
       <ol>
         <li><strong>Abre el modelo.</strong> Se abrirá en otra pestaña. Explora las anclas de la ruta y entra en la página de consejos. Comprueba que puedes regresar a la ruta.</li>
-        <li><strong>Crea tu propia carpeta</strong> con dos documentos: <code>index.html</code> para la primera página y <code>recursos.html</code> para la segunda (consejos).</li>
+        <li><strong>Crea tu propia carpeta</strong> con dos documentos: <code>index.html</code> para la primera página y <code>consejos.html</code> para la segunda.</li>
         <li><strong>Reproduce las dos páginas con HTML5.</strong> Mantén los contenidos, las anclas, las imágenes con sus fuentes, el vídeo, las listas, la tabla y la navegación de ida y vuelta entre las páginas. <strong>No utilices CSS, JavaScript ni atributos <code>style</code>.</strong></li>
         <li><strong>Añade las imágenes y el vídeo.</strong> Incluye las dos imágenes juntas, con sus atributos <code>width</code> y <code>height</code>, y el vídeo de YouTube mediante <code>iframe</code>.</li>
         <li>Pon un enlace para ver el tiempo</li>
@@ -40,8 +44,8 @@
       <h2 id="accesos">Empieza aquí</h2>
       <div class="accesos">
         <a class="acceso" href="modelo.html" target="_blank" rel="noopener">
-          <strong>1. Ver la web que tienes que replicar</strong>
-          <span>Se abre en otra pestaña. Navega entre sus dos páginas. El modelo no tiene CSS.</span>
+          <strong>Ver el modelo HTML de SENDERANDO</strong>
+          <span>Se abre en otra pestaña. Navega entre modelo.html y consejos.html. El modelo no tiene CSS.</span>
         </a>
         <a class="acceso" href="test.html">
           <strong>2. Realizar el test de 30 preguntas</strong>

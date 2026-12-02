@@ -1,175 +1,186 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ruta de senderismo de Caminando Senderos">
-  <title>Caminando Senderos | Nuestra ruta</title>
-   <link rel="icon" href="imagenes/favicon.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senderando | Nuestras rutas</title>
+    <link rel="icon" href="imagenes/favicon.png" type="image/png">
 </head>
 
 <body>
-<a href="index.html">Volver a página inicial (no lo tienes que replicar)</a>
-  <!-- CABECERA DE LA WEB -->
-  <header>
 
-    <h1>SENDERANDO 🧭🧭🧭</h1>
-    <p>Descubre nuevos rincones, paso a paso.</p>
-    
-  </header>
+    <!-- CABECERA -->
+    <header>
+        <h1>SENDERANDO</h1>
+        <p>Descubre nuevos rincones, paso a paso.</p>
+    </header>
 
-  <!-- MENÚ DE NAVEGACIÓN -->
-  <!-- Las almohadillas (#) enlazan con secciones de esta página -->
-  <nav aria-label="Navegación principal">
-    <a href="#presentacion">Nosotros</a> |
-    <a href="#galeria">Galería</a> |  
-    <a href="#video">Vídeo</a> |
-  
-  </nav>
+    <!-- MENÚ CON FLEXBOX -->
+    <nav>
+        <a href="#presentacion">Nosotros</a>
+        <a href="#senderos">Senderos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#video">Vídeo</a>
+        <a href="consejos.html">Consejos</a>
+    </nav>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main>
+    <main>
 
-    <!-- PRESENTACIÓN DE LA RUTA -->
-    <section id="presentacion">
-      <h2>Nosotros</h2>
+        <!-- PRESENTACIÓN -->
+        <section id="presentacion">
+            <h2>Nosotros</h2>
 
-      <p>
-        En Caminando Senderos organizamos excursiones
-        para disfrutar de la naturaleza.
-      </p>
+            <p>
+                En Senderando organizamos excursiones
+                para disfrutar de la naturaleza.
+            </p>
 
-      <p>
-        Te presentamos una ruta de ejemplo para
-        descubrir paisajes y aprender a cuidar el entorno.
-      
-      </p>
+            <p>
+                Descubre paisajes y aprende a cuidar
+                el entorno con nuestras rutas.
+            </p>
 
-      <article>
-        <h3>Características de la ruta</h3>
+            <h3>Características de nuestras rutas</h3>
 
-        <ul>
-          <li><strong>Distancia:</strong> 6 km.</li>
-          <li><strong>Duración:</strong> 3 horas.</li>
-          <li><strong>Dificultad:</strong> baja.</li>
-          <li><strong>Modalidad:</strong> senderismo.</li>
-        </ul>
-      </article>
-    </section>
+            <ul>
+                <li>Rutas de diferente dificultad.</li>
+                <li>Actividades en plena naturaleza.</li>
+                <li>Excursiones para todos los públicos.</li>
+            </ul>
+        </section>
 
-    <!-- GALERÍA DE IMÁGENES -->
-    <section id="galeria">
-      <h2>Imágenes de la ruta</h2>
+        <!-- TARJETAS CON CSS GRID -->
+        <section id="senderos">
+            <h2>Nuestros senderos</h2>
+            <p>Elige tu próxima aventura.</p>
 
-      <p>
-        Estos paisajes representan el entorno
-        de nuestras excursiones.
-      </p>
+            <div class="tarjetas">
 
-      <figure>
-        <!-- Imagen obtenida mediante URL externa -->
-        <img
-          src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
-          alt="Bosque iluminado por la luz del sol"
-          width="320"
-          height="210"
-        >
+                <article class="tarjeta">
+                    <img
+                        src="imagenes/paseo.jpg"
+                        alt="Pasarela de madera en un bosque">
 
-        <!-- Imagen guardada en la carpeta imagenes -->
-        <img
-          src="imagenes/paseo.jpg"
-          alt="Pasarela de madera en un bosque"
-          width="320"
-          height="210"
-        >
+                    <h3>Ruta del bosque</h3>
+                    <p>Distancia: 6 km</p>
+                    <p>Dificultad: baja</p>
+                </article>
 
-        <figcaption>
-          Disfruta de paisajes así en nuestros paseos.
-          
-        </figcaption>
-      </figure>
-    </section>
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+                        alt="Bosque iluminado por el sol">
 
-    
-      <!-- TABLA CON CELDAS COMBINADAS -->
-      <!-- rowspan combina filas y colspan combina columnas -->
-      <table border="1">
+                    <h3>Ruta del mirador</h3>
+                    <p>Distancia: 8 km</p>
+                    <p>Dificultad: media</p>
+                </article>
 
-        <caption>Programa de actividades</caption>
-<!--la tabla tiene 5 filas y 3 columnas -->
-        <thead style="background-color: rgb(9, 149, 116);">
-<!-- el encabezado tiene un fondo verde -->
-          <tr>
-<!--scope col indica que es la columna de encabezado-->
-            <th scope="col">Hora</th>
-            <th scope="col">Actividad</th>
-            <th scope="col">Lugar</th>
-          </tr>
-        </thead>
+            </div>
+        </section>
 
-        <tbody>
-          <tr>
-            <th scope="row">09:00</th>
-            <td>Bienvenida</td>
-            <td>Punto de encuentro</td>
-          </tr>
+     
+<!-- GALERÍA DE IMÁGENES -->
+<section id="galeria">
+    <h2>Imágenes de la ruta</h2>
 
-          <tr>
-            <th scope="row" rowspan="2">09:30-11:00 </th>
-            <td>Caminata</td>
-            <td>Sendero</td>
-          </tr>
+    <p>
+        Algunos paisajes que podemos encontrar
+        durante nuestras excursiones.
+    </p>
 
-          <tr>
-            <td>Observación de flora</td>
-            <td>Bosque</td>
-          </tr>
+    <!-- Contenedor FLEX para las fotografías -->
+    <div class="fotos">
 
-          <tr>
-            <th scope="row">12:00</th>
-            <td colspan="2">Regreso y despedida</td>
-          </tr>
-        </tbody>
+        <figure>
+            <img src="imagenes/paseo.jpg"
+                 alt="Pasarela de madera en un bosque">
 
-      </table>
-    </section>
+            <figcaption>Paseo por el bosque</figcaption>
+        </figure>
 
-    <!-- VÍDEO DE YOUTUBE -->
-    <section id="video">
-      <h2>Descubre la naturaleza en vídeo</h2>
+        <figure>
+            <img src="imagenes/paseo.jpg"
+                 alt="Sendero entre árboles">
 
-      <p>
-        Disfruta de este vídeo sobre la naturaleza.
-      </p>
+            <figcaption>Sendero natural</figcaption>
+        </figure>
 
-      <iframe
-        width="560"
-        height="315"
-        src="https://www.youtube-nocookie.com/embed/6v2L2UGZJAM"
-        title="Vídeo divulgativo sobre la naturaleza"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
+        <figure>
+            <img src="imagenes/paseo.jpg"
+                 alt="Ruta de senderismo">
 
-      
-    </section>
+            <figcaption>Vistas del mirador</figcaption>
+        </figure>
 
-    <section id="consejos">
-      <h2>CONSEJOS 📝</h2>
-         <a href="consejos.html" target="_blank">Página de consejos</a>
-
-    </section>
+    </div>
+</section>
 
 
+        <!-- TABLA DE ACTIVIDADES -->
+        <section>
+            <h2>Programa de actividades</h2>
 
-    
+            <table>
+                <caption>Horario de la excursión</caption>
 
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Actividad</th>
+                        <th>Lugar</th>
+                    </tr>
+                </thead>
 
-  </main>
+                <tbody>
+                    <tr>
+                        <th scope="row">09:00</th>
+                        <td>Bienvenida</td>
+                        <td>Punto de encuentro</td>
+                    </tr>
 
- 
+                    <tr>
+                        <th scope="row" rowspan="2">09:30-11:00</th>
+                        <td>Caminata</td>
+                        <td>Sendero</td>
+                    </tr>
+
+                    <tr>
+                        <td>Observación de flora</td>
+                        <td>Bosque</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">12:00</th>
+                        <td colspan="2">Regreso y despedida</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- VÍDEO -->
+        <section id="video" class="video">
+            <h2>Descubre la naturaleza en vídeo</h2>
+            <p>Disfruta de este vídeo sobre la naturaleza.</p>
+
+            <iframe
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/6v2L2UGZJAM"
+    title="Vídeo sobre la naturaleza"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Senderando · Disfruta y respeta la naturaleza</p>
+        <p><a href="consejos.html">Consejos para tu ruta</a></p>
+    </footer>
 
 </body>
 </html>

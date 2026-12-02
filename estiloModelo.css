@@ -1,0 +1,173 @@
+
+/* 1. ESTILOS GENERALES */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f4;
+    color: #333;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+h2 {
+    color: #225b46;
+}
+
+
+/* 2. CABECERA */
+
+header {
+    background-color: #225b46;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+
+/* 3. MENÚ DE NAVEGACIÓN: FLEXBOX */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background-color: #dcebe1;
+    padding: 15px;
+}
+
+nav a {
+    color: #225b46;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b45f06;
+}
+
+
+/* 4. TARJETAS DE SENDEROS: GRID */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.tarjeta h3 {
+    color: #225b46;
+}
+
+
+
+/* 5. GALERÍA DE IMÁGENES */
+
+/* Contenedor de las fotografías */
+.fotos {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Cada fotografía con su descripción */
+.fotos figure {
+    flex: 1 1 250px;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+/* Imágenes de la galería */
+.fotos img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Pie de cada fotografía */
+.fotos figcaption {
+    text-align: center;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* 6. TABLA */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #666;
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background-color: #dcebe1;
+}
+
+caption {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* 7. VÍDEO */
+
+iframe {
+    max-width: 100%;
+    border: none;
+}
+.video{
+    text-align: center;
+}
+
+/* 8. PIE DE PÁGINA */
+
+footer {
+    background-color: #225b46;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer a {
+    color: white;
+}
+
+
+/* 9. ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 768px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
