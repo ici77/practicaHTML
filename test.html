@@ -32,7 +32,7 @@ fieldset{border:1px solid #cbd4d1;border-radius:10px;margin:0 0 1rem;background:
     <section class="test-cards" aria-label="Seleccionar cuestionario">
       <button class="test-card" type="button" data-test="html" aria-pressed="true"><strong>HTML5 · 30 preguntas</strong><span>Etiquetas, enlaces, listas, tablas, imágenes, vídeos, accesibilidad y usabilidad.</span></button>
       <button class="test-card" type="button" data-test="css" aria-pressed="false"><strong>CSS · 30 preguntas</strong><span>Enlace de estilos, selectores, propiedades, cajas y maquetación básica.</span></button>
-      <button class="test-card" type="button" data-test="formularios" aria-pressed="false"><strong>Formularios · 8 preguntas</strong><span>Controles, etiquetas y validación básica.</span></button>
+      <button class="test-card" type="button" data-test="formularios" aria-pressed="false"><strong>Formularios · 10 preguntas</strong><span>Controles, etiquetas y validación básica.</span></button>
     </section>
     <div class="actions">
       <button type="button" id="test-mezclado" class="secondary">Realizar un test mixto de 40 preguntas</button>
@@ -763,6 +763,18 @@ const preguntasFormularios = [
     ["type=\"reset\"", "type=\"submit\"", "type=\"button\"", "type=\"email\""],
     1,
     "Un botón type=\"submit\" inicia la validación y el envío del formulario."
+  ],
+  [
+    "¿Qué etiqueta crea una caja de texto de varias líneas para escribir un mensaje?",
+    ["<textarea>", "<select>", "<option>", "<fieldset>"],
+    0,
+    "<textarea> crea una caja de texto multilínea, como muestra la infografía."
+  ],
+  [
+    "¿Qué atributo de <label> se relaciona con el id de un control?",
+    ["for", "name", "value", "rows"],
+    0,
+    "El atributo for de <label> debe coincidir con el id del control."
   ]
 ];
 
