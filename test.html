@@ -32,7 +32,7 @@ fieldset{border:1px solid #cbd4d1;border-radius:10px;margin:0 0 1rem;background:
     <section class="test-cards" aria-label="Seleccionar cuestionario">
       <button class="test-card" type="button" data-test="html" aria-pressed="true"><strong>HTML5 · 30 preguntas</strong><span>Etiquetas, enlaces, listas, tablas, imágenes, vídeos, accesibilidad y usabilidad.</span></button>
       <button class="test-card" type="button" data-test="css" aria-pressed="false"><strong>CSS · 30 preguntas</strong><span>Enlace de estilos, selectores, propiedades, cajas y maquetación básica.</span></button>
-      <button class="test-card" type="button" data-test="formularios" aria-pressed="false"><strong>Formularios · 10 preguntas</strong><span>Controles, etiquetas, atributos y funcionamiento básico.</span></button>
+      <button class="test-card" type="button" data-test="formularios" aria-pressed="false"><strong>Formularios · 8 preguntas</strong><span>Controles, etiquetas y validación básica.</span></button>
     </section>
     <div class="actions">
       <button type="button" id="test-mezclado" class="secondary">Realizar un test mixto de 40 preguntas</button>
@@ -627,26 +627,26 @@ const preguntasCSS = [
     "Cuando tienen igual prioridad y origen, prevalece la declaración que aparece después."
   ],
   [
-    "¿Qué propiedad suele heredarse de los padres a los elementos hijos?",
+    "¿Qué selector tiene mayor especificidad?",
     [
-      "margin",
-      "padding",
-      "color",
-      "border"
+      "p",
+      ".aviso",
+      "#aviso",
+      "*"
     ],
     2,
-    "El color del texto suele heredarse."
+    "Un selector de id, como #aviso, tiene más especificidad que un selector de clase, etiqueta o universal."
   ],
   [
-    "¿Qué propiedad normalmente NO se hereda de un elemento padre?",
+    "¿Cuál es el valor de display habitual de un botón?",
     [
-      "font-family",
-      "color",
-      "line-height",
-      "margin"
+      "block",
+      "inline",
+      "inline-block",
+      "grid"
     ],
-    3,
-    "Los márgenes no se heredan automáticamente."
+    2,
+    "Los botones se muestran habitualmente como inline-block: pueden colocarse en línea y admitir anchura y altura."
   ],
   [
     "¿Qué propiedad utilizas en el contenedor para activar Flexbox?",
@@ -717,114 +717,52 @@ const preguntasCSS = [
 ];
 const preguntasFormularios = [
   [
-    "¿Qué etiqueta crea un formulario?",
-    [
-      "<form>",
-      "<fieldset>",
-      "<input>",
-      "<label>"
-    ],
+    "¿Qué etiqueta agrupa los campos de un formulario?",
+    ["<form>", "<table>", "<section>", "<nav>"],
     0,
-    "<form> agrupa los controles de un formulario."
+    "<form> contiene los controles que completará la persona usuaria."
   ],
   [
-    "¿Qué etiqueta sirve para asociar un texto explicativo a un campo?",
-    [
-      "<caption>",
-      "<label>",
-      "<legend>",
-      "<strong>"
-    ],
-    1,
-    "<label> identifica el campo y mejora su accesibilidad."
-  ],
-  [
-    "¿Cómo relacionas un <label> con un <input> concreto?",
-    [
-      "Con el mismo name en ambos",
-      "Con for en label que coincida con id en input",
-      "Con el mismo value",
-      "Con el mismo placeholder"
-    ],
-    1,
-    "El atributo for del label debe coincidir con el id del control."
-  ],
-  [
-    "¿Para qué sirve el atributo name de un campo?",
-    [
-      "Para darle color",
-      "Para identificar el dato cuando se envía el formulario",
-      "Para centrarlo",
-      "Para darle un título a la página"
-    ],
-    1,
-    "name es el nombre de la clave con la que se identifica el dato enviado."
-  ],
-  [
-    "¿Qué indica el atributo value de un control?",
-    [
-      "Su ancho",
-      "El valor del control",
-      "El idioma",
-      "Su clase CSS"
-    ],
-    1,
-    "value representa el valor del control; en radio y checkbox es el valor enviado si está seleccionado."
-  ],
-  [
-    "¿Qué atributo de <form> indica a dónde se envían los datos?",
-    [
-      "action",
-      "alt",
-      "target",
-      "required"
-    ],
+    "¿Qué etiqueta muestra el texto que explica un campo?",
+    ["<label>", "<legend>", "<caption>", "<span>"],
     0,
-    "action indica la dirección de destino del envío."
+    "<label> identifica el campo y facilita su uso."
   ],
   [
-    "¿Qué atributo de <form> define cómo se envían los datos (por ejemplo, GET o POST)?",
-    [
-      "name",
-      "method",
-      "id",
-      "placeholder"
-    ],
+    "¿Qué atributo obliga a completar un campo?",
+    ["checked", "required", "selected", "disabled"],
     1,
-    "method selecciona el método de envío, como get o post."
+    "required activa la comprobación nativa del navegador."
   ],
   [
-    "¿Qué controles permiten elegir solo una opción dentro de un grupo?",
-    [
-      "checkbox con distintos name",
-      "radio con el mismo name",
-      "textarea",
-      "input type=\"text\""
-    ],
+    "¿Qué tipo de input es apropiado para un correo electrónico?",
+    ["text", "email", "date", "number"],
     1,
-    "Los radio con el mismo name forman un grupo de elección única."
+    "type=\"email\" permite al navegador comprobar el formato básico del correo."
   ],
   [
-    "¿Qué control permite seleccionar varias opciones independientes?",
-    [
-      "radio",
-      "checkbox",
-      "email",
-      "number"
-    ],
+    "¿Qué control permite elegir una opción de una lista?",
+    ["<select>", "<textarea>", "<img>", "<footer>"],
+    0,
+    "<select> muestra una lista de opciones."
+  ],
+  [
+    "¿Qué controles permiten elegir solo una opción de un grupo?",
+    ["checkbox", "radio", "textarea", "submit"],
     1,
-    "Los checkbox permiten marcar varias opciones."
+    "Los controles radio con el mismo name forman un grupo de elección única."
   ],
   [
-    "¿Qué atributo HTML obliga a completar un campo antes de enviar el formulario?",
-    [
-      "selected",
-      "disabled",
-      "required",
-      "checked"
-    ],
-    2,
-    "required activa una comprobación nativa del navegador."
+    "¿Qué control permite escribir un mensaje largo?",
+    ["<textarea>", "<option>", "<button>", "<legend>"],
+    0,
+    "<textarea> permite introducir varias líneas de texto."
+  ],
+  [
+    "¿Qué botón envía el formulario para que el navegador lo valide?",
+    ["type=\"reset\"", "type=\"submit\"", "type=\"button\"", "type=\"email\""],
+    1,
+    "Un botón type=\"submit\" inicia la validación y el envío del formulario."
   ]
 ];
 
