@@ -52,7 +52,29 @@ nav {
   border-radius: 8px;
 }
 nav a {
-  margin-right: 1rem;
+  display: inline-block;
+  margin: 0.2rem 0.45rem 0.2rem 0;
+  padding: 0.38rem 0.55rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 650;
+}
+nav a:hover,
+nav a[aria-current="page"] {
+  background: #cbdaf0;
+  color: #102f58;
+}
+.manual-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.manual-nav .nav-label {
+  color: #344965;
+  font-size: 0.9rem;
+  font-weight: 750;
+  margin-right: 0.35rem;
 }
 a {
   color: #1553a0;
@@ -152,7 +174,6 @@ footer {
     padding: 1rem;
   }
   nav a {
-    display: inline-block;
     margin-bottom: 0.35rem;
   }
 }

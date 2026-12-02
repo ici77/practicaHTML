@@ -1,50 +1,894 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tests de repaso · HTML, CSS y formularios</title><link rel="stylesheet" href="estilos.css"><style>.test-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.test-card{display:block;border:2px solid #6d3fa9;padding:1rem;text-decoration:none;color:#272332;background:#fff}.test-card:hover{background:#f2ebfa}.test-card strong,.test-card span{display:block}.test-card span{font-size:.9rem}.mix{margin:0 0 1.5rem}.question-count{font-weight:700}@media(max-width:650px){.test-cards{grid-template-columns:1fr}}</style></head><body><a href="#contenido">Saltar al contenido</a><header><h1 id="titulo-test">Test de HTML · 30 preguntas</h1><p>Selecciona una respuesta por pregunta. Al terminar recibirás tu puntuación y una explicación de cada respuesta.</p></header><nav><a href="index.html">Volver a las instrucciones</a> | <a href="modelo.html" target="_blank" rel="noopener">Ver modelo (otra pestaña)</a></nav><main id="contenido"><section class="test-cards" aria-label="Elegir test"><a class="test-card" href="#contenido" data-test="html"><strong>Test de HTML</strong><span>30 preguntas sobre estructura, semántica y accesibilidad.</span></a><a class="test-card" href="#contenido" data-test="css"><strong>Test de CSS</strong><span>30 preguntas sobre estilos, cajas y maquetación.</span></a><a class="test-card" href="#contenido" data-test="formularios"><strong>Test de formularios</strong><span>10 preguntas sobre controles y etiquetas.</span></a></section><div class="mix"><button type="button" id="test-mezclado">Mostrar 40 preguntas mezcladas</button> <span class="question-count" id="contador"></span></div><form id="quiz"><div id="preguntas"></div><button type="submit">Corregir mis respuestas</button> <button type="reset">Reiniciar test</button></form><section id="resultado" aria-live="polite" tabindex="-1"></section></main><footer><p>Repaso didáctico · HTML5, CSS, formularios, accesibilidad y usabilidad</p></footer>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tests de repaso de HTML5, CSS y formularios del MF0950_2">
+  <title>Tests de repaso · MF0950_2</title>
+  <style>
+:root {font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#232636;background:#f7f8fb}
+*{box-sizing:border-box} body{margin:0} header,nav,main,footer{max-width:1050px;margin:auto;padding:1.25rem}
+header{background:#e8f1ed;border-bottom:3px solid #326c57}h1{margin:.25rem 0} header p{margin:.4rem 0}
+nav{display:flex;flex-wrap:wrap;gap:1rem}a{color:#175b49}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c46b0e;outline-offset:3px}
+.test-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.test-card{background:white;border:2px solid #aeb9b6;border-radius:12px;padding:1rem;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.test-card:hover{background:#edf5f1}.test-card[aria-pressed="true"]{border-color:#155a45;background:#dceee5}
+.test-card strong,.test-card span{display:block}.test-card span{font-size:.92rem;margin-top:.35rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:1.25rem}button{cursor:pointer} .primary, .secondary{font:inherit;padding:.65rem 1rem;border-radius:8px}.primary{background:#205f4c;color:white;border:2px solid #205f4c}.secondary{background:white;color:#184d40;border:2px solid #719a8a}
+fieldset{border:1px solid #cbd4d1;border-radius:10px;margin:0 0 1rem;background:white;padding:1rem}legend{font-weight:700;padding:0 .4rem}label.opcion{display:block;margin:.5rem 0;padding:.45rem;border-radius:6px;cursor:pointer}label.opcion:hover{background:#f3f6f5} .feedback{margin:.65rem 0 0;font-size:.95rem}.ok{color:#155a38}.error{color:#8e3023}
+#resultado:not(:empty){border-top:3px solid #205f4c;margin-top:1rem;padding:1rem;background:#edf5f1}footer{font-size:.9rem;color:#535d62}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.test-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido principal</a>
+  <header>
+    <h1 id="titulo-test">Test de HTML · 30 preguntas</h1>
+    <p>Repaso de los conocimientos básicos del MF0950_2. Elige una respuesta por pregunta y revisa las explicaciones al corregir.</p>
+  </header>
+  <nav aria-label="Navegación"><a href="index.html">Volver al centro de repaso</a></nav>
+  <main id="contenido">
+    <h2>Elige tu cuestionario</h2>
+    <section class="test-cards" aria-label="Seleccionar cuestionario">
+      <button class="test-card" type="button" data-test="html" aria-pressed="true"><strong>HTML5 · 30 preguntas</strong><span>Etiquetas, enlaces, listas, tablas, imágenes, vídeos, accesibilidad y usabilidad.</span></button>
+      <button class="test-card" type="button" data-test="css" aria-pressed="false"><strong>CSS · 30 preguntas</strong><span>Enlace de estilos, selectores, propiedades, cajas y maquetación básica.</span></button>
+      <button class="test-card" type="button" data-test="formularios" aria-pressed="false"><strong>Formularios · 10 preguntas</strong><span>Controles, etiquetas, atributos y funcionamiento básico.</span></button>
+    </section>
+    <div class="actions">
+      <button type="button" id="test-mezclado" class="secondary">Realizar un test mixto de 40 preguntas</button>
+      <span id="contador" aria-live="polite"></span>
+    </div>
+    <form id="quiz" novalidate>
+      <div id="preguntas"></div>
+      <div class="actions">
+        <button type="submit" class="primary">Corregir mis respuestas</button>
+        <button type="reset" class="secondary">Borrar respuestas</button>
+      </div>
+    </form>
+    <section id="resultado" aria-live="polite" tabindex="-1" aria-label="Resultado de la corrección"></section>
+  </main>
+  <footer><p>Material didáctico de repaso · MF0950_2 · Las preguntas tienen una única respuesta correcta.</p></footer>
 <script>
 'use strict';
-const preguntasHTML=[
-['¿Qué declaración indica que el documento utiliza HTML5?',['<html5>','<!DOCTYPE html>','<meta html5>','<doctype=5>'],1,'<!DOCTYPE html> activa el modo estándar del navegador.'],
-['¿Qué atributo de <html> indica el idioma principal?',['lang','charset','title','locale'],0,'lang="es" informa del idioma a lectores de pantalla y otros agentes.'],
-['¿Dónde se coloca el título que aparece en la pestaña del navegador?',['<header>','<h1>','<title> dentro de <head>','<footer>'],2,'<title> es metadato del documento y se incluye en <head>.'],
-['¿Qué etiqueta contiene el contenido visible principal del documento?',['<body>','<head>','<meta>','<title>'],0,'<body> contiene el contenido representado en la página.'],
-['¿Para qué sirve <meta charset="utf-8">?',['Para añadir un vídeo','Para definir la codificación de caracteres','Para traducir la página','Para establecer el tamaño de fuente'],1,'UTF-8 permite representar correctamente numerosos caracteres y símbolos.'],
-['¿Cuál es la finalidad de la etiqueta <main>?',['Agrupar los enlaces del pie','Marcar el contenido principal de la página','Crear una tabla','Mostrar un menú emergente'],1,'<main> identifica el contenido principal y normalmente debe existir uno visible por documento.'],
-['¿Qué etiqueta representa una sección de navegación?',['<nav>','<aside>','<figure>','<mark>'],0,'<nav> agrupa los enlaces de navegación importantes.'],
-['¿Qué diferencia caracteriza a <article>?',['Siempre contiene una imagen','Representa contenido autónomo o reutilizable','Solo puede usarse dentro de <footer>','Sustituye a todos los encabezados'],1,'Un artículo puede tener sentido de forma independiente, como una noticia o entrada.'],
-['¿Qué orden de encabezados es el más lógico?',['<h1>, <h3>, <h2> sin jerarquía','Todos los títulos como <h1>','<h1> principal, <h2> secciones y <h3> subsecciones','Usar <strong> en vez de encabezados'],2,'Los encabezados expresan una estructura jerárquica, no solo un tamaño visual.'],
-['¿Qué etiqueta crea un párrafo?',['<paragraph>','<p>','<text>','<br>'],1,'<p> delimita un párrafo; <br> solo introduce un salto de línea.'],
-['¿Qué etiquetas crean una lista desordenada y sus elementos?',['<ol> y <dd>','<dl> y <li>','<ul> y <li>','<list> y <item>'],2,'<ul> contiene elementos <li> sin orden secuencial obligatorio.'],
-['¿Qué etiqueta se utiliza para una lista numerada?',['<ol>','<ul>','<dl>','<nav>'],0,'<ol> representa una lista ordenada.'],
-['¿Qué etiqueta define una celda de encabezado en una tabla?',['<td>','<tr>','<caption>','<th>'],3,'<th> representa encabezados de filas o columnas y admite el atributo scope.'],
-['¿Qué atributo permite que una celda ocupe varias columnas?',['rowspan','colspan','spanrows','columns'],1,'colspan combina columnas; rowspan combina filas.'],
-['¿Qué atributo permite que una celda ocupe varias filas?',['rowspan','colspan','multiline','rowgroup'],0,'rowspan indica el número de filas abarcadas por una celda.'],
-['¿Qué etiqueta proporciona un título descriptivo a una tabla?',['<caption>','<label>','<legend>','<summary>'],0,'<caption> describe la tabla y facilita su comprensión.'],
-['¿Qué atributo indica la dirección de destino de un enlace?',['src','alt','href','target'],2,'href indica el recurso al que apunta <a>.'],
-['¿Cuál es un enlace relativo válido entre páginas de la misma carpeta?',['href="https://"','href="consejos.html"','src="consejos.html"','alt="consejos.html"'],1,'Los enlaces relativos facilitan la navegación dentro de un proyecto local.'],
-['¿Qué atributo aporta una alternativa textual a una imagen?',['title','name','alt','caption'],2,'alt transmite el propósito o contenido de la imagen cuando no se ve.'],
-['¿Qué valor de alt es adecuado para una imagen puramente decorativa?',['alt="imagen"','Omitir siempre alt','alt="decoración"','alt=""'],3,'alt="" permite que tecnologías de apoyo omitan imágenes decorativas.'],
-['¿Qué etiquetas asocian una imagen con su pie descriptivo?',['<figure> y <figcaption>','<img> y <caption>','<picture> y <footer>','<aside> y <label>'],0,'<figure> agrupa contenido ilustrativo y <figcaption> su leyenda.'],
-['¿Qué elemento se usa habitualmente para insertar un vídeo de YouTube?',['<audio>','<iframe>','<source> sin contenedor','<frameset>'],1,'YouTube proporciona un reproductor incrustado mediante iframe.'],
-['¿Qué atributo mejora la identificación accesible de un iframe?',['width','allowfullscreen','title','loading'],2,'title describe el contenido del marco a quienes usan tecnologías de apoyo.'],
-['¿Qué sintaxis corresponde a un comentario HTML?',['// comentario','/* comentario */','<!-- comentario -->','# comentario'],2,'Los comentarios HTML se escriben entre <!-- y --> y no se muestran como contenido visible.'],
-['¿Cuál fue una aportación destacada de HTML5?',['Eliminar todos los enlaces','Introducir etiquetas semánticas y soporte nativo de audio y vídeo','Obligar a usar Flash','Sustituir CSS'],1,'HTML5 consolidó semántica moderna y elementos multimedia nativos.'],
-['¿Cuál es una buena práctica de accesibilidad para enlaces?',['Escribir siempre «haz clic aquí»','Usar solo iconos sin texto','Utilizar textos que describan el destino','Abrir siempre pestañas nuevas'],2,'Un enlace descriptivo se entiende incluso fuera del contexto del párrafo.'],
-['¿Qué permite un enlace «Saltar al contenido principal»?',['Cambiar el idioma','Evitar repetir la navegación al usar teclado','Descargar la página','Ocultar los encabezados'],1,'Facilita que usuarios de teclado accedan directamente al contenido.'],
-['¿Qué afirmación diferencia accesibilidad y usabilidad?',['Son conceptos idénticos','La accesibilidad facilita el uso a personas con distintas capacidades y la usabilidad evalúa facilidad y eficacia de uso','La usabilidad solo afecta a móviles','La accesibilidad solo consiste en colores'],1,'Son conceptos relacionados pero distintos: acceso inclusivo y calidad de la experiencia de uso.'],
-['¿Qué práctica favorece la navegación mediante teclado?',['Eliminar el indicador de foco','Utilizar elementos interactivos nativos y orden lógico','Usar solo eventos de ratón','Crear enlaces sin href'],1,'Los controles nativos y el orden del documento facilitan el acceso con teclado.'],
-['¿Qué metaetiqueta ayuda a adaptar la página a pantallas móviles?',['<meta name="viewport" content="width=device-width, initial-scale=1">','<meta name="mobile" content="yes">','<meta charset="mobile">','<meta name="screen" content="auto">'],0,'viewport establece la anchura de visualización adaptada al dispositivo.']
+// Cada pregunta: enunciado, cuatro opciones, índice de la respuesta correcta (0-3) y explicación.
+const preguntasHTML = [
+  [
+    "¿Qué declaración se escribe al principio de un documento HTML5?",
+    [
+      "<html5>",
+      "<!DOCTYPE html>",
+      "<meta html5>",
+      "<body>"
+    ],
+    1,
+    "<!DOCTYPE html> indica al navegador que utilice el modo estándar de HTML."
+  ],
+  [
+    "¿Qué atributo indica que una página está escrita en español?",
+    [
+      "lang=\"es\"",
+      "charset=\"es\"",
+      "name=\"es\"",
+      "title=\"es\""
+    ],
+    0,
+    "El atributo lang identifica el idioma del documento."
+  ],
+  [
+    "¿En qué etiqueta se escribe el título que aparece en la pestaña del navegador?",
+    [
+      "<h1>",
+      "<header>",
+      "<title>",
+      "<p>"
+    ],
+    2,
+    "El título de la pestaña se escribe en <title>, dentro de <head>."
+  ],
+  [
+    "¿Dónde va el contenido visible de una página?",
+    [
+      "<body>",
+      "<head>",
+      "<meta>",
+      "<title>"
+    ],
+    0,
+    "El contenido visible se incluye en <body>."
+  ],
+  [
+    "¿Para qué se utiliza <meta charset=\"UTF-8\">?",
+    [
+      "Para insertar imágenes",
+      "Para definir la codificación de caracteres",
+      "Para crear un enlace",
+      "Para cambiar el color"
+    ],
+    1,
+    "UTF-8 permite mostrar correctamente caracteres como tildes y la ñ."
+  ],
+  [
+    "¿Qué etiqueta identifica el contenido principal de la página?",
+    [
+      "<aside>",
+      "<main>",
+      "<footer>",
+      "<nav>"
+    ],
+    1,
+    "<main> contiene el contenido principal del documento."
+  ],
+  [
+    "¿Qué etiqueta se utiliza para agrupar los enlaces del menú principal?",
+    [
+      "<nav>",
+      "<figure>",
+      "<table>",
+      "<article>"
+    ],
+    0,
+    "<nav> identifica un bloque de navegación."
+  ],
+  [
+    "¿Qué etiqueta es apropiada para agrupar una parte de la página que tiene un tema y un encabezado propios?",
+    [
+      "<br>",
+      "<span>",
+      "<section>",
+      "<img>"
+    ],
+    2,
+    "<section> agrupa contenido relacionado que normalmente tiene un encabezado."
+  ],
+  [
+    "¿Qué jerarquía de encabezados es adecuada?",
+    [
+      "<h1> título principal, <h2> secciones, <h3> apartados",
+      "Usar <h1> para todos los títulos",
+      "Usar siempre <h3> antes de <h2>",
+      "No utilizar encabezados"
+    ],
+    0,
+    "Los encabezados expresan la organización lógica del contenido."
+  ],
+  [
+    "¿Qué etiqueta crea un párrafo?",
+    [
+      "<text>",
+      "<p>",
+      "<paragraph>",
+      "<br>"
+    ],
+    1,
+    "<p> representa un párrafo de texto."
+  ],
+  [
+    "¿Qué etiquetas se utilizan en una lista de materiales sin orden obligatorio?",
+    [
+      "<ol> y <li>",
+      "<ul> y <li>",
+      "<table> y <tr>",
+      "<nav> y <a>"
+    ],
+    1,
+    "<ul> es una lista desordenada y cada elemento se escribe con <li>."
+  ],
+  [
+    "¿Qué lista utilizarías para explicar los pasos de una excursión en orden?",
+    [
+      "<ol>",
+      "<ul>",
+      "<dl>",
+      "<div>"
+    ],
+    0,
+    "<ol> indica que el orden de los elementos es importante."
+  ],
+  [
+    "¿Qué etiqueta define una fila de una tabla?",
+    [
+      "<td>",
+      "<th>",
+      "<tr>",
+      "<caption>"
+    ],
+    2,
+    "<tr> representa una fila de tabla."
+  ],
+  [
+    "¿Qué etiqueta representa una celda de encabezado en una tabla?",
+    [
+      "<td>",
+      "<tr>",
+      "<p>",
+      "<th>"
+    ],
+    3,
+    "<th> identifica un encabezado de fila o columna."
+  ],
+  [
+    "¿Qué atributo usarías para que una celda ocupe dos columnas?",
+    [
+      "rowspan=\"2\"",
+      "colspan=\"2\"",
+      "width=\"2\"",
+      "columns=\"2\""
+    ],
+    1,
+    "colspan=\"2\" hace que una celda abarque dos columnas."
+  ],
+  [
+    "¿Qué atributo usarías para que una celda ocupe dos filas?",
+    [
+      "rowspan=\"2\"",
+      "colspan=\"2\"",
+      "height=\"2\"",
+      "rows=\"2\""
+    ],
+    0,
+    "rowspan=\"2\" hace que una celda abarque dos filas."
+  ],
+  [
+    "¿Qué etiqueta permite escribir el título de una tabla?",
+    [
+      "<caption>",
+      "<label>",
+      "<title>",
+      "<legend>"
+    ],
+    0,
+    "<caption> permite identificar el contenido de la tabla."
+  ],
+  [
+    "¿Qué atributo de <a> contiene la dirección a la que lleva un enlace?",
+    [
+      "src",
+      "alt",
+      "href",
+      "width"
+    ],
+    2,
+    "href indica el destino de un enlace."
+  ],
+  [
+    "¿Cuál de estos enlaces abre una página llamada consejos.html de la misma carpeta?",
+    [
+      "<a src=\"consejos.html\">Consejos<\/a>",
+      "<a href=\"consejos.html\">Consejos<\/a>",
+      "<img href=\"consejos.html\">",
+      "<link alt=\"consejos.html\">"
+    ],
+    1,
+    "Para enlazar otro HTML de la misma carpeta se utiliza href con su nombre."
+  ],
+  [
+    "¿Qué enlace lleva a un elemento con id=\"galeria\" dentro de la misma página?",
+    [
+      "href=\"galeria\"",
+      "src=\"#galeria\"",
+      "href=\"#galeria\"",
+      "href=\".galeria\""
+    ],
+    2,
+    "El símbolo # en href permite ir al elemento cuyo id coincide."
+  ],
+  [
+    "¿Qué etiqueta se utiliza para mostrar una imagen?",
+    [
+      "<image>",
+      "<picturebox>",
+      "<img>",
+      "<figure-image>"
+    ],
+    2,
+    "<img> inserta una imagen mediante el atributo src."
+  ],
+  [
+    "¿Qué atributo describe una imagen para quien no puede verla?",
+    [
+      "title",
+      "width",
+      "src",
+      "alt"
+    ],
+    3,
+    "alt proporciona una alternativa textual a las imágenes."
+  ],
+  [
+    "¿Qué atributos HTML permiten indicar las dimensiones de una imagen?",
+    [
+      "width y height",
+      "rowspan y colspan",
+      "name y value",
+      "href y target"
+    ],
+    0,
+    "width y height indican anchura y altura de la imagen."
+  ],
+  [
+    "¿Qué elementos permiten agrupar imágenes con un pie de foto?",
+    [
+      "<figure> y <figcaption>",
+      "<table> y <label>",
+      "<nav> y <footer>",
+      "<head> y <caption>"
+    ],
+    0,
+    "<figure> agrupa el contenido y <figcaption> añade su pie descriptivo."
+  ],
+  [
+    "¿Qué elemento se utiliza habitualmente para incrustar un vídeo de YouTube?",
+    [
+      "<audio>",
+      "<iframe>",
+      "<ol>",
+      "<textarea>"
+    ],
+    1,
+    "YouTube facilita una dirección de inserción para utilizarla en <iframe>."
+  ],
+  [
+    "¿Qué atributo ayuda a describir el contenido de un iframe?",
+    [
+      "title",
+      "border",
+      "colspan",
+      "method"
+    ],
+    0,
+    "title informa de qué contiene el marco incrustado."
+  ],
+  [
+    "¿Cuál es la sintaxis correcta de un comentario HTML?",
+    [
+      "// comentario",
+      "/* comentario */",
+      "<!-- comentario -->",
+      "# comentario"
+    ],
+    2,
+    "Un comentario HTML empieza por <!-- y termina por -->."
+  ],
+  [
+    "¿Cuál es una aportación importante de HTML5?",
+    [
+      "Obligar a utilizar Flash",
+      "Introducir etiquetas semánticas y elementos multimedia",
+      "Eliminar las imágenes",
+      "Sustituir CSS"
+    ],
+    1,
+    "HTML5 incorpora etiquetas como <main> y <nav>, y elementos multimedia como <audio> y <video>."
+  ],
+  [
+    "¿Qué texto de enlace resulta más claro para el usuario?",
+    [
+      "Haz clic aquí",
+      "Pulsa",
+      "Consulta los consejos para senderistas",
+      "Enlace"
+    ],
+    2,
+    "Los textos descriptivos permiten anticipar el destino del enlace."
+  ],
+  [
+    "¿Qué práctica ayuda a que una web sea más fácil de utilizar?",
+    [
+      "Usar títulos claros y un menú coherente",
+      "Cambiar continuamente la posición del menú",
+      "Omitir los textos alternativos",
+      "Usar nombres de enlace confusos"
+    ],
+    0,
+    "Una estructura clara, títulos descriptivos y navegación coherente favorecen la usabilidad."
+  ]
 ];
-const preguntasCSS=[
-['¿Qué propiedad cambia el color del texto?',['background-color','color','font-color','text-color'],1,'color modifica el color del texto.'],['¿Qué selector comienza con un punto?',['Etiqueta','Clase','ID','Universal'],1,'Las clases se seleccionan con un punto.'],['¿Qué selector comienza con #?',['Etiqueta','Clase','ID','Atributo'],2,'Un identificador se selecciona con #.'],['¿Qué propiedad crea espacio interior?',['margin','padding','gap','outline'],1,'padding separa contenido y borde.'],['¿Qué propiedad crea espacio exterior?',['padding','margin','border','width'],1,'margin separa la caja de otras cajas.'],['¿Qué valor de display inicia normalmente una nueva línea?',['inline','block','none','hidden'],1,'Los bloques ocupan una nueva línea.'],['¿Qué valor elimina un elemento y su hueco?',['visibility:hidden','display:none','opacity:0','overflow:hidden'],1,'display:none elimina el elemento del flujo.'],['¿Qué conserva el hueco aunque no se vea?',['display:none','visibility:hidden','position:absolute','overflow:auto'],1,'visibility:hidden conserva el espacio.'],['¿Qué propiedad redondea las esquinas?',['border-style','border-radius','box-shadow','outline'],1,'border-radius redondea las esquinas de la caja.'],['¿Qué hace box-sizing:border-box?',['Oculta el borde','Incluye padding y borde en el tamaño declarado','Centra la caja','Elimina el margin'],1,'El ancho declarado incluye padding y borde.'],['¿Qué unidad depende del tamaño raíz?',['px','rem','%','vh'],1,'rem toma como referencia el tamaño de letra raíz.'],['¿Qué unidad depende del ancho del contenedor?',['px','%','rem','vw'],1,'El porcentaje se calcula respecto al contenedor.'],['¿Qué propiedad limita el ancho máximo?',['min-width','max-width','width:auto','overflow'],1,'max-width impide que la caja crezca más.'],['¿Qué centra una caja con ancho menor?',['text-align:center','margin:0 auto','padding:auto','float:center'],1,'Los márgenes laterales auto centran un bloque.'],['¿Qué centra el texto dentro de una caja?',['margin:auto','text-align:center','align-items:center','width:center'],1,'text-align afecta al contenido en línea.'],['¿Qué pseudoclase se activa al pasar el puntero?',[':focus',':hover',':checked',':last-child'],1,':hover representa el estado bajo el puntero.'],['¿Qué pseudoclase identifica el último hijo?',[':last-child',':after',':active',':visited'],0,':last-child selecciona el último hijo.'],['¿Qué significa nav a?',['Todos los nav','Enlaces dentro de nav','Un nav junto a un enlace','Solo el primer enlace'],1,'El espacio selecciona descendientes.'],['¿Qué selector tiene más prioridad habitualmente?',['p','.nota','#nota','*'],2,'Un ID suele ser más específico que clase y etiqueta.'],['¿Qué ocurre si dos reglas con igual prioridad compiten?',['Gana la última','Gana la primera','No se aplica ninguna','Gana la más larga'],0,'Con igual peso, la cascada favorece la última.'],['¿Qué propiedad suele heredarse?',['border','margin','color','padding'],2,'color suele heredarse desde el padre.'],['¿Qué propiedad no suele heredarse?',['font-family','color','line-height','border'],3,'Los bordes no se heredan normalmente.'],['¿Dónde se aplica display:flex?',['Al padre','A cada hijo','A html','A body siempre'],0,'El contenedor se convierte en flex container.'],['¿Qué propiedad separa hijos Flexbox?',['margin','gap','padding','border'],1,'gap crea separación entre los hijos.'],['¿Qué permite que elementos flex salten de línea?',['flex-grow','flex-wrap:wrap','align-items','order'],1,'wrap permite varias líneas.'],['¿Qué unidad reparte espacio en Grid?',['px','fr','em','%'],1,'fr representa una fracción disponible.'],['¿Qué activa un contenedor Grid?',['display:grid','grid:on','position:grid','flex:grid'],0,'display:grid activa Grid.'],['¿Qué propiedad crea columnas de Grid?',['grid-columns','grid-template-columns','columns-grid','flex-columns'],1,'grid-template-columns define las columnas.'],['¿Qué media query aplica desde 768px?',['@media max-width:768px','@media (min-width:768px)','@media width:768px','@screen 768px'],1,'min-width se activa desde ese ancho.'],['¿Qué regla hace una imagen adaptable?',['width:800px','max-width:100%; height:auto;','display:none','position:fixed'],1,'La imagen se reduce sin deformarse.']
+const preguntasCSS = [
+  [
+    "¿Cómo enlazas un archivo externo llamado estilos.css desde HTML?",
+    [
+      "<style src=\"estilos.css\">",
+      "<link rel=\"stylesheet\" href=\"estilos.css\">",
+      "<css href=\"estilos.css\">",
+      "<a href=\"estilos.css\">"
+    ],
+    1,
+    "La etiqueta <link> dentro de <head> permite cargar una hoja CSS externa."
+  ],
+  [
+    "¿Qué propiedad CSS cambia el color del texto?",
+    [
+      "background-color",
+      "color",
+      "font-color",
+      "text-color"
+    ],
+    1,
+    "color cambia el color del texto."
+  ],
+  [
+    "¿Qué propiedad CSS cambia el color de fondo?",
+    [
+      "color",
+      "background-color",
+      "font-size",
+      "border"
+    ],
+    1,
+    "background-color cambia el fondo."
+  ],
+  [
+    "¿Cómo seleccionas todos los párrafos en CSS?",
+    [
+      ".p",
+      "#p",
+      "p",
+      "*p"
+    ],
+    2,
+    "Un selector de etiqueta se escribe con su nombre: p."
+  ],
+  [
+    "¿Qué selector corresponde a class=\"aviso\"?",
+    [
+      "#aviso",
+      ".aviso",
+      "aviso",
+      "*aviso"
+    ],
+    1,
+    "Las clases se seleccionan con un punto inicial."
+  ],
+  [
+    "¿Qué selector corresponde a id=\"cabecera\"?",
+    [
+      ".cabecera",
+      "cabecera",
+      "#cabecera",
+      "@cabecera"
+    ],
+    2,
+    "Los identificadores se seleccionan con #."
+  ],
+  [
+    "¿Cuál es la sintaxis correcta de una declaración CSS?",
+    [
+      "color = red",
+      "color: red;",
+      "color -> red",
+      "color red"
+    ],
+    1,
+    "Una declaración se escribe propiedad: valor;."
+  ],
+  [
+    "¿Qué propiedad controla el tamaño del texto?",
+    [
+      "font-size",
+      "text-size",
+      "letter-color",
+      "font-weight"
+    ],
+    0,
+    "font-size establece el tamaño del texto."
+  ],
+  [
+    "¿Qué propiedad permite elegir la tipografía?",
+    [
+      "font-family",
+      "font-style-color",
+      "text-align",
+      "border-style"
+    ],
+    0,
+    "font-family determina la familia tipográfica."
+  ],
+  [
+    "¿Qué propiedad pone el texto en negrita?",
+    [
+      "text-weight",
+      "font-weight",
+      "font-family",
+      "text-align"
+    ],
+    1,
+    "font-weight controla el grosor de la letra."
+  ],
+  [
+    "¿Qué propiedad centra el texto dentro de un elemento?",
+    [
+      "align:center",
+      "margin:auto",
+      "text-align:center",
+      "position:center"
+    ],
+    2,
+    "text-align:center centra el texto y otros contenidos en línea."
+  ],
+  [
+    "¿Qué propiedad añade espacio interior entre contenido y borde?",
+    [
+      "margin",
+      "padding",
+      "gap",
+      "outline"
+    ],
+    1,
+    "padding crea espacio dentro de la caja."
+  ],
+  [
+    "¿Qué propiedad añade espacio exterior alrededor de un elemento?",
+    [
+      "padding",
+      "margin",
+      "border",
+      "height"
+    ],
+    1,
+    "margin crea espacio exterior."
+  ],
+  [
+    "¿Qué propiedad permite dibujar un borde alrededor de una caja?",
+    [
+      "border",
+      "font-family",
+      "color",
+      "float"
+    ],
+    0,
+    "border define el borde de un elemento."
+  ],
+  [
+    "¿Qué propiedad redondea las esquinas de una caja?",
+    [
+      "border-width",
+      "border-radius",
+      "padding",
+      "font-size"
+    ],
+    1,
+    "border-radius redondea las esquinas."
+  ],
+  [
+    "¿Qué propiedad controla la anchura de un elemento?",
+    [
+      "height",
+      "width",
+      "margin-top",
+      "line-height"
+    ],
+    1,
+    "width establece la anchura."
+  ],
+  [
+    "¿Qué propiedad controla la altura de un elemento?",
+    [
+      "height",
+      "width",
+      "max-width",
+      "text-align"
+    ],
+    0,
+    "height establece la altura."
+  ],
+  [
+    "¿Qué hace display: none?",
+    [
+      "Cambia el color",
+      "Oculta el elemento y no reserva su espacio",
+      "Añade un borde",
+      "Centra el texto"
+    ],
+    1,
+    "display:none retira el elemento de la presentación y del flujo normal."
+  ],
+  [
+    "¿Qué valor de display hace que un elemento se comporte como bloque?",
+    [
+      "inline",
+      "block",
+      "none",
+      "center"
+    ],
+    1,
+    "Los elementos block suelen empezar en una línea nueva."
+  ],
+  [
+    "¿Qué indica el selector nav a?",
+    [
+      "Selecciona todos los nav",
+      "Selecciona enlaces dentro de nav",
+      "Selecciona enlaces fuera de nav",
+      "Selecciona el primer nav"
+    ],
+    1,
+    "El espacio selecciona elementos descendientes: enlaces dentro de nav."
+  ],
+  [
+    "¿Qué pseudoclase puede cambiar el aspecto de un enlace al pasar el ratón?",
+    [
+      ":hover",
+      ":first",
+      ":font",
+      ":open"
+    ],
+    0,
+    ":hover se aplica cuando el puntero está sobre el elemento."
+  ],
+  [
+    "Si dos reglas con la misma especificidad cambian la misma propiedad, ¿cuál se aplica?",
+    [
+      "La primera",
+      "La última que aparece",
+      "Ninguna",
+      "La de más caracteres"
+    ],
+    1,
+    "Cuando tienen igual prioridad y origen, prevalece la declaración que aparece después."
+  ],
+  [
+    "¿Qué propiedad suele heredarse de los padres a los elementos hijos?",
+    [
+      "margin",
+      "padding",
+      "color",
+      "border"
+    ],
+    2,
+    "El color del texto suele heredarse."
+  ],
+  [
+    "¿Qué propiedad normalmente NO se hereda de un elemento padre?",
+    [
+      "font-family",
+      "color",
+      "line-height",
+      "margin"
+    ],
+    3,
+    "Los márgenes no se heredan automáticamente."
+  ],
+  [
+    "¿Qué propiedad utilizas en el contenedor para activar Flexbox?",
+    [
+      "display:flex",
+      "flex:on",
+      "position:flex",
+      "align:flex"
+    ],
+    0,
+    "display:flex convierte un elemento en contenedor flexible."
+  ],
+  [
+    "¿Qué propiedad separa los elementos de un contenedor Flexbox?",
+    [
+      "border",
+      "gap",
+      "font-size",
+      "width"
+    ],
+    1,
+    "gap define el espacio entre elementos."
+  ],
+  [
+    "¿Qué propiedad permite distribuir elementos flexibles en varias líneas?",
+    [
+      "flex-wrap:wrap",
+      "flex-direction:none",
+      "display:block",
+      "align:center"
+    ],
+    0,
+    "flex-wrap:wrap permite que los elementos salten a otra línea."
+  ],
+  [
+    "¿Qué propiedad utilizas para activar CSS Grid?",
+    [
+      "grid:on",
+      "display:grid",
+      "position:grid",
+      "flex:grid"
+    ],
+    1,
+    "display:grid activa el sistema de cuadrícula."
+  ],
+  [
+    "¿Para qué se utiliza una media query en CSS?",
+    [
+      "Para insertar un vídeo",
+      "Para aplicar estilos según características como el ancho de pantalla",
+      "Para crear párrafos",
+      "Para guardar un formulario"
+    ],
+    1,
+    "Las media queries permiten adaptar el diseño a distintos dispositivos."
+  ],
+  [
+    "¿Qué reglas ayudan a que una imagen no se desborde de su contenedor?",
+    [
+      "width:900px;",
+      "max-width:100%; height:auto;",
+      "position:fixed;",
+      "display:none;"
+    ],
+    1,
+    "max-width:100% evita que exceda el ancho disponible y height:auto mantiene sus proporciones."
+  ]
 ];
-const preguntasFormularios=[
-['¿Qué etiqueta asocia un texto a un control?',['<label>','<legend>','<caption>','<span>'],0,'label se asocia mediante for e id o envolviendo el control.'],['¿Qué atributo conecta label y input?',['name','for e id','value','placeholder'],1,'for debe coincidir con el id del control.'],['¿Qué tipo de input valida un correo?',['text','email','url','number'],1,'email aporta una validación básica de correo.'],['¿Qué atributo hace obligatorio un campo?',['checked','required','selected','disabled'],1,'required impide enviar vacío el campo.'],['¿Qué control permite varias opciones?',['radio','checkbox','text','select único'],1,'Las casillas se pueden marcar de forma independiente.'],['¿Qué controles radio forman un grupo?',['Mismo id','Mismo name','Mismo value','Mismo placeholder'],1,'Los radio con mismo name permiten una única elección.'],['¿Qué elemento agrupa opciones de un desplegable?',['select','textarea','button','optiongroup'],0,'select contiene option.'],['¿Qué atributo desactiva un control?',['readonly','disabled','hidden','inactive'],1,'disabled impide interactuar y enviar ese control.'],['¿Qué pseudoclase indica un campo enfocado?',[':hover',':focus',':checked',':valid'],1,':focus ayuda a orientar a quien navega con teclado.'],['¿Qué elemento agrupa un formulario con un título?',['fieldset y legend','table y caption','nav y header','article y h1'],0,'fieldset agrupa controles y legend los identifica.']
+const preguntasFormularios = [
+  [
+    "¿Qué etiqueta crea un formulario?",
+    [
+      "<form>",
+      "<fieldset>",
+      "<input>",
+      "<label>"
+    ],
+    0,
+    "<form> agrupa los controles de un formulario."
+  ],
+  [
+    "¿Qué etiqueta sirve para asociar un texto explicativo a un campo?",
+    [
+      "<caption>",
+      "<label>",
+      "<legend>",
+      "<strong>"
+    ],
+    1,
+    "<label> identifica el campo y mejora su accesibilidad."
+  ],
+  [
+    "¿Cómo relacionas un <label> con un <input> concreto?",
+    [
+      "Con el mismo name en ambos",
+      "Con for en label que coincida con id en input",
+      "Con el mismo value",
+      "Con el mismo placeholder"
+    ],
+    1,
+    "El atributo for del label debe coincidir con el id del control."
+  ],
+  [
+    "¿Para qué sirve el atributo name de un campo?",
+    [
+      "Para darle color",
+      "Para identificar el dato cuando se envía el formulario",
+      "Para centrarlo",
+      "Para darle un título a la página"
+    ],
+    1,
+    "name es el nombre de la clave con la que se identifica el dato enviado."
+  ],
+  [
+    "¿Qué indica el atributo value de un control?",
+    [
+      "Su ancho",
+      "El valor del control",
+      "El idioma",
+      "Su clase CSS"
+    ],
+    1,
+    "value representa el valor del control; en radio y checkbox es el valor enviado si está seleccionado."
+  ],
+  [
+    "¿Qué atributo de <form> indica a dónde se envían los datos?",
+    [
+      "action",
+      "alt",
+      "target",
+      "required"
+    ],
+    0,
+    "action indica la dirección de destino del envío."
+  ],
+  [
+    "¿Qué atributo de <form> define cómo se envían los datos (por ejemplo, GET o POST)?",
+    [
+      "name",
+      "method",
+      "id",
+      "placeholder"
+    ],
+    1,
+    "method selecciona el método de envío, como get o post."
+  ],
+  [
+    "¿Qué controles permiten elegir solo una opción dentro de un grupo?",
+    [
+      "checkbox con distintos name",
+      "radio con el mismo name",
+      "textarea",
+      "input type=\"text\""
+    ],
+    1,
+    "Los radio con el mismo name forman un grupo de elección única."
+  ],
+  [
+    "¿Qué control permite seleccionar varias opciones independientes?",
+    [
+      "radio",
+      "checkbox",
+      "email",
+      "number"
+    ],
+    1,
+    "Los checkbox permiten marcar varias opciones."
+  ],
+  [
+    "¿Qué atributo HTML obliga a completar un campo antes de enviar el formulario?",
+    [
+      "selected",
+      "disabled",
+      "required",
+      "checked"
+    ],
+    2,
+    "required activa una comprobación nativa del navegador."
+  ]
 ];
-let preguntas=preguntasHTML;
-const contenedor=document.getElementById('preguntas'),resultado=document.getElementById('resultado'),titulo=document.getElementById('titulo-test'),contador=document.getElementById('contador');
-function mezclar(lista){return [...lista].sort(()=>Math.random()-.5)}
-function render(nombre,lista){preguntas=lista;contenedor.replaceChildren();resultado.replaceChildren();titulo.textContent=`Test de ${nombre} · ${preguntas.length} preguntas`;contador.textContent=`${preguntas.length} preguntas seleccionadas`;preguntas.forEach(([pregunta,opciones],i)=>{const fieldset=document.createElement('fieldset');fieldset.style.marginBottom='1rem';const legend=document.createElement('legend');legend.textContent=`${i+1}. ${pregunta}`;fieldset.append(legend);opciones.forEach((op,j)=>{const label=document.createElement('label');label.style.display='block';const input=document.createElement('input');input.type='radio';input.name=`p${i}`;input.value=j;label.append(input,document.createTextNode(` ${String.fromCharCode(65+j)}. ${op}`));fieldset.append(label)});const feedback=document.createElement('p');feedback.id=`feedback${i}`;fieldset.append(feedback);contenedor.append(fieldset)});location.hash='contenido'}
-document.querySelectorAll('[data-test]').forEach(enlace=>enlace.addEventListener('click',()=>{const tipo=enlace.dataset.test;render(tipo==='html'?'HTML':tipo==='css'?'CSS':'formularios',tipo==='html'?preguntasHTML:tipo==='css'?preguntasCSS:preguntasFormularios)}));
-document.getElementById('test-mezclado').addEventListener('click',()=>render('repaso mixto',mezclar([...preguntasHTML,...preguntasCSS,...preguntasFormularios]).slice(0,40)));
-document.getElementById('quiz').addEventListener('submit',e=>{e.preventDefault();let correctas=0,respondidas=0;preguntas.forEach(([q,opciones,correcta,exp],i)=>{const marcada=document.querySelector(`input[name="p${i}"]:checked`);const feedback=document.getElementById(`feedback${i}`);if(marcada)respondidas++;const acierto=marcada&&Number(marcada.value)===correcta;if(acierto)correctas++;feedback.textContent=`${acierto?'Correcto':'Incorrecto o sin responder'}. Respuesta: ${String.fromCharCode(65+correcta)}. ${exp}`});resultado.replaceChildren();const encabezado=document.createElement('h2');encabezado.textContent=`Resultado: ${correctas} de ${preguntas.length} (${Math.round(correctas/preguntas.length*100)} %) `;const texto=document.createElement('p');texto.textContent=`Preguntas respondidas: ${respondidas}/${preguntas.length}. Revisa las explicaciones que aparecen debajo de cada pregunta.`;resultado.append(encabezado,texto);resultado.focus()});
-document.getElementById('quiz').addEventListener('reset',()=>{setTimeout(()=>{resultado.replaceChildren();preguntas.forEach((_,i)=>document.getElementById(`feedback${i}`).textContent='')})});render('HTML',preguntasHTML);
-</script></body></html>
+
+const bancos={html:preguntasHTML, css:preguntasCSS, formularios:preguntasFormularios};
+let preguntas=[];
+const contenedor=document.getElementById('preguntas');
+const resultado=document.getElementById('resultado');
+const titulo=document.getElementById('titulo-test');
+const contador=document.getElementById('contador');
+const formulario=document.getElementById('quiz');
+function mezclar(lista){
+  const copia=[...lista];
+  for(let i=copia.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copia[i],copia[j]]=[copia[j],copia[i]];}
+  return copia;
+}
+function render(nombre,lista,tipo){
+  preguntas=lista;
+  contenedor.replaceChildren();resultado.replaceChildren();
+  titulo.textContent=`Test de ${nombre} · ${preguntas.length} preguntas`;
+  contador.textContent=`${preguntas.length} preguntas seleccionadas`;
+  document.querySelectorAll('[data-test]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.test===tipo)));
+  preguntas.forEach(([enunciado,opciones],i)=>{
+    const fieldset=document.createElement('fieldset');
+    const legend=document.createElement('legend');legend.textContent=`${i+1}. ${enunciado}`;fieldset.append(legend);
+    opciones.forEach((opcion,j)=>{
+      const label=document.createElement('label');label.className='opcion';
+      const radio=document.createElement('input');radio.type='radio';radio.name=`p${i}`;radio.value=String(j);
+      label.append(radio,document.createTextNode(` ${String.fromCharCode(65+j)}. ${opcion}`));
+      fieldset.append(label);
+    });
+    const feedback=document.createElement('p');feedback.className='feedback';feedback.id=`feedback${i}`;feedback.setAttribute('aria-live','polite');
+    fieldset.append(feedback);contenedor.append(fieldset);
+  });
+}
+document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{
+  const tipo=b.dataset.test;
+  render(tipo==='html'?'HTML':tipo==='css'?'CSS':'formularios',bancos[tipo],tipo);
+}));
+document.getElementById('test-mezclado').addEventListener('click',()=>{
+  render('repaso mixto',mezclar([...preguntasHTML,...preguntasCSS,...preguntasFormularios]).slice(0,40),'mixto');
+});
+formulario.addEventListener('submit',e=>{
+  e.preventDefault();let correctas=0,respondidas=0;
+  preguntas.forEach(([enunciado,opciones,correcta,explicacion],i)=>{
+    const seleccionada=formulario.querySelector(`input[name="p${i}"]:checked`);
+    if(seleccionada) respondidas++;
+    const acierto=seleccionada!==null&&Number(seleccionada.value)===correcta;
+    if(acierto)correctas++;
+    const feedback=document.getElementById(`feedback${i}`);
+    feedback.className=`feedback ${acierto?'ok':'error'}`;
+    feedback.textContent=`${acierto?'Correcto.':'Incorrecto o sin responder.'} Respuesta correcta: ${String.fromCharCode(65+correcta)}. ${explicacion}`;
+  });
+  resultado.replaceChildren();
+  const h=document.createElement('h2');h.textContent=`Resultado: ${correctas} de ${preguntas.length} (${Math.round(correctas/preguntas.length*100)} %)`;
+  const p=document.createElement('p');p.textContent=`Respondidas: ${respondidas}/${preguntas.length}. Revisa la explicación que aparece debajo de cada pregunta.`;
+  resultado.append(h,p);resultado.focus();
+});
+formulario.addEventListener('reset',()=>{
+  resultado.replaceChildren();preguntas.forEach((_,i)=>{
+    const elemento=document.getElementById(`feedback${i}`);
+    elemento.textContent='';elemento.className='feedback';
+  });
+});
+render('HTML',preguntasHTML,'html');
+</script>
+</body>
+</html>
