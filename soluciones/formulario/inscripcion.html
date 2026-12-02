@@ -20,7 +20,7 @@
 <body>
   <header>
     <h1>Una posible solución de formulario</h1>
-    <p>Consulta la estructura completa después de haber intentado crear tu inscripción.</p>
+    <p>Consulta el HTML y el CSS completos después de intentarlo por tu cuenta.</p>
   </header>
   <nav aria-label="Navegación de la solución">
     <a href="../../index.html">Centro de repaso</a>
@@ -29,14 +29,170 @@
   <main>
     <section>
       <h2>Una guía, no un límite</h2>
-      <p>Este ejemplo usa etiquetas asociadas a sus controles, grupos con <code>fieldset</code> y <code>legend</code>, validación nativa y botones de envío y limpieza.</p>
-      <p>Es una solución posible: puedes mejorar los textos, los estilos y la organización de los campos, siempre que mantengas el formulario claro, accesible y sin enviar datos reales.</p>
+      <p>Esta solución usa HTML semántico, etiquetas asociadas a sus campos y validación nativa. El estilo externo mejora su lectura y el foco de teclado.</p>
+      <p>Es una posibilidad entre muchas: puedes mejorar los textos, los estilos y la organización de los campos, siempre que mantengas el formulario claro, accesible y sin enviar datos reales.</p>
     </section>
     <section>
       <h2>HTML de <code>inscripcion.html</code></h2>
       <details>
-        <summary>Mostrar el código completo del formulario</summary>
-        <pre><code>&lt;!doctype html&gt;&lt;html lang="es"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;SENDERANDO · Inscripción&lt;/title&gt;&lt;link rel="icon" href="../imagenes/favicon.png" type="image/png"&gt;&lt;link rel="stylesheet" href="../actividad-css/estilos.css"&gt;&lt;link rel="stylesheet" href="formulario.css"&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;h1&gt;SENDERANDO&lt;/h1&gt;&lt;p&gt;Inscríbete en una de nuestras rutas&lt;/p&gt;&lt;/header&gt;&lt;nav&gt;&lt;a href="../index.html"&gt;Centro de repaso&lt;/a&gt;&lt;a href="../actividad-css/index.html"&gt;Rutas&lt;/a&gt;&lt;a href="../actividad-css/consejos.html"&gt;Consejos&lt;/a&gt;&lt;/nav&gt;&lt;main&gt;&lt;p class="didactico"&gt;Formulario didáctico: usa la validación nativa del navegador. No guarda ni envía datos reales.&lt;/p&gt;&lt;form&gt;&lt;fieldset&gt;&lt;legend&gt;Datos de contacto&lt;/legend&gt;&lt;label for="nombre"&gt;Nombre y apellidos&lt;/label&gt;&lt;input id="nombre" name="nombre" type="text" required placeholder="Nombre completo"&gt;&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;&lt;input id="correo" name="correo" type="email" required placeholder="nombre@ejemplo.es"&gt;&lt;label for="telefono"&gt;Teléfono&lt;/label&gt;&lt;input id="telefono" name="telefono" type="tel"&gt;&lt;/fieldset&gt;&lt;fieldset&gt;&lt;legend&gt;Ruta&lt;/legend&gt;&lt;label for="fecha"&gt;Fecha preferida&lt;/label&gt;&lt;input id="fecha" name="fecha" type="date" required&gt;&lt;label for="ruta"&gt;Ruta&lt;/label&gt;&lt;select id="ruta" name="ruta" required&gt;&lt;option value=""&gt;Elige una ruta&lt;/option&gt;&lt;option&gt;Bosque&lt;/option&gt;&lt;option&gt;Mirador&lt;/option&gt;&lt;/select&gt;&lt;label for="participantes"&gt;Participantes&lt;/label&gt;&lt;input id="participantes" name="participantes" type="number" min="1" max="12" value="1"&gt;&lt;/fieldset&gt;&lt;fieldset&gt;&lt;legend&gt;Experiencia y material&lt;/legend&gt;&lt;label&gt;&lt;input type="radio" name="nivel" value="inicial" required&gt; Inicial&lt;/label&gt;&lt;label&gt;&lt;input type="radio" name="nivel" value="medio"&gt; Media&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" name="material" value="bastones"&gt; Necesito bastones&lt;/label&gt;&lt;label for="observaciones"&gt;Observaciones&lt;/label&gt;&lt;textarea id="observaciones" name="observaciones" rows="5"&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type="checkbox" required&gt; He leído la información de privacidad&lt;/label&gt;&lt;/fieldset&gt;&lt;button type="submit"&gt;Solicitar plaza&lt;/button&gt;&lt;button type="reset"&gt;Limpiar&lt;/button&gt;&lt;/form&gt;&lt;/main&gt;&lt;footer&gt;SENDERANDO · Formulario de práctica&lt;/footer&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+        <summary>Mostrar el HTML formateado y comentado</summary>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;
+    &lt;title&gt;SENDERANDO · Inscripción&lt;/title&gt;
+    &lt;link rel="icon" href="../imagenes/favicon.png" type="image/png" /&gt;
+    &lt;link rel="stylesheet" href="../actividad-css/estilos.css" /&gt;
+    &lt;link rel="stylesheet" href="formulario.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+  &lt;!-- CABECERA: presenta la actividad al usuario. --&gt;
+    &lt;header&gt;
+      &lt;h1&gt;SENDERANDO&lt;/h1&gt;
+      &lt;p&gt;Inscríbete en una de nuestras rutas&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;!-- NAVEGACIÓN: enlaces a las páginas relacionadas. --&gt;
+  &lt;nav&gt;
+      &lt;a href="../index.html"&gt;Centro de repaso&lt;/a
+      &gt;&lt;a href="../actividad-css/index.html"&gt;Rutas&lt;/a
+      &gt;&lt;a href="../actividad-css/consejos.html"&gt;Consejos&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;!-- MAIN: contiene la explicación y el formulario. --&gt;
+  &lt;main&gt;
+      &lt;p class="didactico"&gt;
+        Formulario didáctico: usa la validación nativa del navegador. No guarda
+        ni envía datos reales.
+      &lt;/p&gt;
+      &lt;!-- FORM: agrupa los campos que el navegador validará. --&gt;
+    &lt;form&gt;
+        &lt;!-- FIELDSET: agrupa controles relacionados. --&gt;
+      &lt;fieldset&gt;
+          &lt;legend&gt;Datos de contacto&lt;/legend&gt;
+          &lt;label for="nombre"&gt;Nombre y apellidos&lt;/label
+          &gt;&lt;input
+            id="nombre"
+            name="nombre"
+            type="text"
+            required
+            placeholder="Nombre completo"
+          /&gt;&lt;label for="correo"&gt;Correo electrónico&lt;/label
+          &gt;&lt;input
+            id="correo"
+            name="correo"
+            type="email"
+            required
+            placeholder="nombre@ejemplo.es"
+          /&gt;&lt;label for="telefono"&gt;Teléfono&lt;/label
+          &gt;&lt;input id="telefono" name="telefono" type="tel" /&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Ruta&lt;/legend&gt;
+          &lt;label for="fecha"&gt;Fecha preferida&lt;/label
+          &gt;&lt;input id="fecha" name="fecha" type="date" required /&gt;&lt;label
+            for="ruta"
+            &gt;Ruta&lt;/label
+          &gt;&lt;select id="ruta" name="ruta" required&gt;
+            &lt;option value=""&gt;Elige una ruta&lt;/option&gt;
+            &lt;option&gt;Bosque&lt;/option&gt;
+            &lt;option&gt;Mirador&lt;/option&gt;&lt;/select
+          &gt;&lt;label for="participantes"&gt;Participantes&lt;/label
+          &gt;&lt;input
+            id="participantes"
+            name="participantes"
+            type="number"
+            min="1"
+            max="12"
+            value="1"
+          /&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Experiencia y material&lt;/legend&gt;
+          &lt;label
+            &gt;&lt;input type="radio" name="nivel" value="inicial" required /&gt;
+            Inicial&lt;/label
+          &gt;&lt;label&gt;&lt;input type="radio" name="nivel" value="medio" /&gt; Media&lt;/label
+          &gt;&lt;label
+            &gt;&lt;input type="checkbox" name="material" value="bastones" /&gt; Necesito
+            bastones&lt;/label
+          &gt;&lt;label for="observaciones"&gt;Observaciones&lt;/label
+          &gt;&lt;textarea id="observaciones" name="observaciones" rows="5"&gt;&lt;/textarea
+          &gt;&lt;label
+            &gt;&lt;input type="checkbox" required /&gt; He leído la información de
+            privacidad&lt;/label
+          &gt;
+        &lt;/fieldset&gt;
+        &lt;button type="submit"&gt;Solicitar plaza&lt;/button
+        &gt;&lt;button type="reset"&gt;Limpiar&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;SENDERANDO · Formulario de práctica&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </section>
+    <section>
+      <h2>Hoja externa <code>formulario.css</code></h2>
+      <details>
+        <summary>Mostrar el CSS formateado y comentado</summary>
+        <pre><code>/* Contenedor principal del formulario. */
+form {
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  padding: 1.5rem;
+  border: 1px solid #d3d0c2;
+}
+/* Separa visualmente cada grupo de controles. */
+fieldset {
+  margin: 1rem 0;
+  border: 1px solid #a9a99d;
+}
+/* Las etiquetas visibles ayudan a entender cada campo. */
+label {
+  display: block;
+  margin: 0.7rem 0 0.25rem;
+  font-weight: bold;
+}
+/* Da el mismo aspecto a los controles de texto. */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #777;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+}
+/* Destaca el aviso informativo de la actividad. */
+.didactico {
+  background: #fff1d7;
+  padding: 1rem;
+  border-left: 4px solid #b87835;
+}
+/* Muestra un foco visible al navegar con el teclado. */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #24563d;
+  outline-offset: 2px;
+}
+/* Estilo base de los botones de acción. */
+button {
+  padding: 0.7rem 1rem;
+  font: inherit;
+  margin-right: 0.5rem;
+  background: #24563d;
+  color: white;
+  border: 0;
+}
+/* Diferencia el botón que limpia el formulario. */
+button[type="reset"] {
+  background: #76502a;
+}</code></pre>
       </details>
     </section>
   </main>
