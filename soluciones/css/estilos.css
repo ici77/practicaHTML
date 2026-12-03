@@ -60,11 +60,15 @@ h2 {
   border-left: 6px solid #b87835;
 }
 
-/* Grid coloca las tarjetas en columnas cuando hay espacio. */
+/* Flexbox distribuye las tarjetas y permite que salten a otra línea. */
 .tarjetas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.tarjetas article {
+  flex: 1 1 240px;
 }
 
 .tarjetas article,

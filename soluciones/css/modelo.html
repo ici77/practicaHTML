@@ -32,7 +32,7 @@
     <section>
       <h2>Una guía, no un límite</h2>
       <p>Esta es una solución posible. Puedes cambiar colores, tipografías, tamaños, distribución o añadir mejoras propias, siempre que mantengas el HTML accesible y la navegación funcional.</p>
-      <p>El resultado cumple los mínimos: selectores de etiqueta y clase, Flexbox en el menú, Grid en las tarjetas y propiedades como <code>background-color</code>, <code>color</code> y <code>padding</code>.</p>
+      <p>El resultado cumple los mínimos: selectores de etiqueta y clase, Flexbox en el menú y las tarjetas, y propiedades como <code>background-color</code>, <code>color</code> y <code>padding</code>.</p>
     </section>
     <section>
       <h2>HTML de <code>modelo.html</code></h2>
@@ -92,7 +92,7 @@
             &lt;/ul&gt;
         &lt;/section&gt;
 
-        &lt;!-- TARJETAS CON CSS GRID --&gt;
+        &lt;!-- TARJETAS PARA ORGANIZAR CON FLEXBOX --&gt;
         &lt;section id="senderos"&gt;
             &lt;h2&gt;Nuestros senderos&lt;/h2&gt;
             &lt;p&gt;Elige tu próxima aventura.&lt;/p&gt;
@@ -310,11 +310,15 @@ h2 {
   border-left: 6px solid #b87835;
 }
 
-/* Grid coloca las tarjetas en columnas cuando hay espacio. */
+/* Flexbox distribuye las tarjetas y permite que salten a otra línea. */
 .tarjetas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.tarjetas article {
+  flex: 1 1 240px;
 }
 
 .tarjetas article,
